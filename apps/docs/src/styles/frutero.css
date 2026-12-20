@@ -1,0 +1,50 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Geist; src: url(/fonts/geist-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --sl-font: Geist, system-ui, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sl-content-width: 46rem;
+  --sl-color-accent-low: #3a0a30; --sl-color-accent: #c4088f; --sl-color-accent-high: #ff9fe0;
+  --sl-color-white: #fffbf5; --sl-color-gray-1: #f9f5ef; --sl-color-gray-2: #d6cede; --sl-color-gray-3: #b3a9c9;
+  --sl-color-gray-4: #7d7295; --sl-color-gray-5: #332a4b; --sl-color-gray-6: #1c1329; --sl-color-black: #110b1a;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #f7d9ee; --sl-color-accent: #c4088f; --sl-color-accent-high: #7d055b;
+  --sl-color-white: #11091e; --sl-color-gray-1: #1c1329; --sl-color-gray-2: #332a4b; --sl-color-gray-3: #5b5170;
+  --sl-color-gray-4: #6f6684; --sl-color-gray-5: #dcd3c4; --sl-color-gray-6: #ece6dd; --sl-color-gray-7: #f3ede4; --sl-color-black: #f9f5ef;
+}
+/* Display voice shared with Budi: same file, weights and tracking as @budi/design-system. */
+h1, h2, h3, .site-title { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h1, .site-title { font-weight: 800; letter-spacing: -0.03em; }
+.diagram { margin: 2rem 0; }
+.diagram video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #110b1a; }
+.diagram figcaption { margin-top: 0.75rem; font-size: 0.875em; color: var(--sl-color-gray-3); }
+.diagram figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.diagram button { flex: none; min-width: 5.5rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--sl-color-gray-3); background: transparent; color: var(--sl-color-white); font: 600 var(--sl-text-sm) var(--sl-font); cursor: pointer; }
+.diagram button:hover { border-color: var(--sl-color-accent); }
+.diagram button:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 3px; }
+/* Reading size. Only the article follows it; the left sidebar moves by 1px. The header,
+   page title and right column keep their size, like Wikipedia's Appearance setting. */
+:root { --read-size: 1.125rem; --read-line: 1.65; --nav-size: 0.9375rem; }
+:root[data-text-size="small"] { --read-size: 1rem; --read-line: 1.7; --nav-size: 0.875rem; }
+:root[data-text-size="large"] { --read-size: 1.3125rem; --read-line: 1.6; --nav-size: 1rem; }
+.sl-markdown-content {
+  /* calc, not em: Starlight sets these on a heading and on its wrapper, so em would apply twice. */
+  --sl-text-h2: calc(var(--read-size) * 1.6); --sl-text-h3: calc(var(--read-size) * 1.3); --sl-text-h4: calc(var(--read-size) * 1.1); --sl-text-h5: var(--read-size); --sl-text-code: 0.875em; --sl-text-code-sm: 0.8125em;
+  font-size: var(--read-size); line-height: var(--read-line);
+}
+.sidebar-content { --sl-text-sm: var(--nav-size); }
+.text-size { margin: 0; padding: 0; border: 0; min-width: 0; }
+.text-size legend { padding: 0; margin-bottom: 0.5rem; font: 600 0.8125rem var(--sl-font); color: var(--sl-color-gray-2); }
+.text-size div { display: inline-flex; border: 1px solid var(--sl-color-gray-4); }
+.text-size label { position: relative; cursor: pointer; }
+.text-size label + label { border-inline-start: 1px solid var(--sl-color-gray-4); }
+.text-size input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.text-size span { display: flex; align-items: center; min-height: 2.25rem; padding: 0 0.625rem; font: 500 0.8125rem var(--sl-font); color: var(--sl-color-gray-2); }
+.text-size input:checked + span { background: var(--sl-color-accent); color: #fffbf5; }
+.text-size input:focus-visible + span { outline: 3px solid var(--sl-color-accent-high); outline-offset: 2px; }
+.text-size-side { display: none; padding: 1rem var(--sl-sidebar-pad-x) 0; }
+.text-size-top { margin-top: 1rem; }
+.text-size-top span { min-height: 2.75rem; padding: 0 1rem; }
+@media (min-width: 72rem) { .text-size-side { display: block; } .text-size-top { display: none; } }

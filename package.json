@@ -1,0 +1,17 @@
+{
+  "name": "frutero-club",
+  "private": true,
+  "packageManager": "pnpm@12.4.1",
+  "scripts": {
+    "docs": "pnpm --filter @frutero/docs dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.24.0",
+      "onFail": "download"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+---
+// A Manim scene from diagrams/scenes.py. The poster is the last frame, so the
+// diagram is complete before (and without) playing it. The button sits below
+// the picture because native video controls cover the bottom of the diagram.
+interface Props { name: string; label: string }
+const { name, label } = Astro.props;
+---
+<figure class="diagram not-content">
+  <video muted playsinline preload="none" poster={`/diagrams/${name}.png`} aria-label={label}>
+    <source src={`/diagrams/${name}.mp4`} type="video/mp4" />
+  </video>
+  <figcaption><span><slot /></span><button type="button">Play</button></figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("figure.diagram").forEach((fig) => {
+    const video = fig.querySelector("video")!;
+    const button = fig.querySelector("button")!;
+    button.addEventListener("click", () => {
+      if (!video.paused) return video.pause();
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => { button.textContent = "Play"; });
+    });
+    video.addEventListener("play", () => { button.textContent = "Pause"; });
+    video.addEventListener("pause", () => { button.textContent = video.ended ? "Replay" : "Play"; });
+    video.addEventListener("ended", () => { button.textContent = "Replay"; });
+  });
+</script>

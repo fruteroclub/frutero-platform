@@ -1,0 +1,40 @@
+---
+title: Shared platform
+description: What Budi, Frutero Club and AgentCamp have in common, and what exists today.
+---
+import Diagram from "../../../components/Diagram.astro";
+
+Budi, Frutero Club and AgentCamp are one ecosystem. A person has one account. Each product is a different door to the same platform.
+
+<Diagram name="one-person" label="Two separate user records, one in Budi and one in the club, become one person record that Budi, the club and AgentCamp share.">
+Today, Budi and the club each keep a record of the same person. The platform keeps one record, and each product uses it.
+</Diagram>
+
+## What we share
+
+| Asset | Status today | What we must do |
+|---|---|---|
+| **Accounts** | **Live** in Budi, with Privy[^1] | Separate the person from Budi's plan, billing and Workspace data. |
+| **Budi Workspace** | **Live**, but only Budi's own runs use it[^2] | Build the version that a person can open. |
+| **Budi Agent** | **Live**: it finds jobs and prepares applications | Let other products call it. Do not copy it. |
+| **Budi Engine** | **Live** for Budi's runs. The Workspace version is **planned**[^3] | Share it through the Workspace. |
+| **Reputation** | **Built** as contracts in Budi para Stellar[^4] | Connect it to the shared account. |
+| **Projects** | **Planned** | Build it first, as the Builder Directory. |
+
+## Rules
+
+1. **The platform keeps what two or more products need.** All other data stays in the product that uses it.
+2. **A product calls the platform API.** It does not read the platform database.
+3. **One product must not stop a different product.** This is why the platform is a new service, and not a part of Budi's API.
+4. **Each product asks for its own consent.** One account does not give a product the right to see the data of a different product.
+
+## Why not extend Budi's API?
+
+It is faster for the first week, and worse after that. In Budi, one `users` table holds the person, the plan, the Stripe customer and the Workspace volume.[^1] If the club used that table, each club change would be a risk to a product with paid plans.
+
+A separate service has a cost: for a time, the person record exists in two places. We accept this cost until Budi moves its accounts to the platform.
+
+[^1]: Budi repository (private), `apps/api/src/db/schema.ts` and `apps/api/src/auth.ts`, read on 2026-12-19. See also [Budi architecture](https://docs.budi.lat/architecture/overview/).
+[^2]: Budi repository, `apps/api/src/workspace/`. The version that a person can open is a draft scope dated 2026-12-09.
+[^3]: Budi project, `workstreams/budi-workspace/docs/workspace-engine-scope.md`.
+[^4]: [Budi para Stellar](https://stellar.budi.lat), contracts `reputacion` and `insignias` in `poktalabs/budi-stellar`.

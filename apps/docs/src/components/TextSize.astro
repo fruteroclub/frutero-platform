@@ -1,0 +1,28 @@
+---
+// Reading size for the article, modelled on Wikipedia's Appearance panel: three named
+// sizes that change the article text, never the header or the page title.
+// astro.config.mjs applies the saved size before the first paint.
+interface Props { id: string }
+const { id } = Astro.props;
+const sizes = [["small", "Small"], ["standard", "Standard"], ["large", "Large"]];
+---
+<fieldset class="text-size not-content">
+  <legend>Text size</legend>
+  <div>
+    {sizes.map(([value, label]) => (
+      <label><input type="radio" name={id} value={value} checked={value === "standard"} /><span>{label}</span></label>
+    ))}
+  </div>
+</fieldset>
+
+<script>
+  const root = document.documentElement;
+  const inputs = [...document.querySelectorAll<HTMLInputElement>(".text-size input")];
+  const show = () => inputs.forEach((i) => { i.checked = i.value === (root.dataset.textSize ?? "standard"); });
+  inputs.forEach((i) => i.addEventListener("change", () => {
+    root.dataset.textSize = i.value;
+    try { localStorage.setItem("frutero-text-size", i.value); } catch { /* private mode: lasts for this page */ }
+    show();
+  }));
+  show();
+</script>

@@ -1,0 +1,55 @@
+---
+title: System
+description: The services, the data and the sign-in of the Frutero platform.
+---
+import Diagram from "../../../components/Diagram.astro";
+
+The magazine is a web app on Cloudflare. It calls the platform API on Railway. The API is the only service that reads and writes the platform database.
+
+<Diagram name="system" label="The magazine on Cloudflare calls the platform API on Railway, which uses its own Postgres database. The Budi API and its database stay separate. A dashed line shows that Budi connects to the platform later.">
+The solid lines are in the first release. The dashed line comes later, when Budi uses the shared accounts.
+</Diagram>
+
+## Services
+
+| Service | Job | Technology | Status |
+|---|---|---|---|
+| **Magazine** | Shows the issues and the directory | Astro on Cloudflare, at `fruteroclub.com` | **Planned** |
+| **Platform API** | Keeps people, projects and issues | Hono and Drizzle on Railway | **Planned** |
+| **Platform database** | Stores the platform data | Postgres on Railway | **Planned** |
+| **Budi API** | Runs Budi | Hono, Drizzle and Postgres on Railway | **Live** |
+
+We use the same technology as Budi's API. The team knows it, and code can move between the two repositories.
+
+## Data in the first release
+
+| Record | What it holds | Who can change it |
+|---|---|---|
+| **Person** | Privy ID, name, email, consent date | The person |
+| **Project** | Name, one-line description, link, maker, review status | The maker, until review. Then an editor. |
+| **Issue** | Date, type (daily or members), stories in order | An editor |
+
+The email address is private. The public API never returns it.
+
+## Sign-in
+
+<Diagram name="sign-in" label="The person signs in with Privy. Privy gives the magazine a token. The magazine sends the token to the platform API. The API verifies the token and finds the person.">
+The API does not trust the browser. It verifies the token on each request.
+</Diagram>
+
+1. The person signs in with Privy.
+2. Privy gives the magazine an access token.
+3. The magazine sends the token to the platform API.
+4. The API verifies the token and finds the person by their Privy ID.
+
+Budi does this today.[^1] If the club uses the same Privy app, the same person has the same Privy ID in the two products. The person signs in one time on each domain.
+
+The old club site did not verify the token in its profile functions.[^2] The new API must have a test that refuses a request without a valid token.
+
+## Open questions
+
+- **Daily issues.** We must decide if an editor approves each issue before it is public. We recommend approval for the first issues.
+- **Privy.** The allowed domains of Budi's Privy app must include `fruteroclub.com`.
+
+[^1]: Budi repository (private), `apps/api/src/auth.ts`. Privy documents this method in its [docs](https://docs.privy.io/).
+[^2]: `docs/checkpoints/2026-12-16-checkpoint.md` in the club project.
