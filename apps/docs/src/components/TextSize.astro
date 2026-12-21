@@ -4,10 +4,13 @@
 // astro.config.mjs applies the saved size before the first paint.
 interface Props { id: string }
 const { id } = Astro.props;
-const sizes = [["small", "Small"], ["standard", "Standard"], ["large", "Large"]];
+const en = Astro.locals.starlightRoute.lang === "en";
+const sizes = en
+  ? [["small", "Small"], ["standard", "Standard"], ["large", "Large"]]
+  : [["small", "Pequeño"], ["standard", "Estándar"], ["large", "Grande"]];
 ---
 <fieldset class="text-size not-content">
-  <legend>Text size</legend>
+  <legend>{en ? "Text size" : "Tamaño del texto"}</legend>
   <div>
     {sizes.map(([value, label]) => (
       <label><input type="radio" name={id} value={value} checked={value === "standard"} /><span>{label}</span></label>

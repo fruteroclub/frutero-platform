@@ -3,6 +3,7 @@
 Each scene shows one idea and ends on a complete frame, which is also the poster.
 Render all: pnpm diagrams
 """
+import os
 from pathlib import Path
 from manim import *
 
@@ -14,9 +15,29 @@ for f in (Path(__file__).parent / "fonts").glob("*.ttf"):
     manimpango.register_font(str(f))
 FONT = "Geist"
 
+# The scenes are written in English. DOCS_LANG=es draws the Spanish text.
+ES = {
+    "Today: two records of one person": "Hoy: dos registros de la misma persona",
+    "Platform: one person, many products": "Plataforma: una persona, varios productos",
+    "one account": "una sola cuenta",
+    "Magazine": "Revista",
+    "Platform API": "API de plataforma",
+    "people and projects": "personas y proyectos",
+    "platform data": "datos compartidos",
+    "live today": "en producción",
+    "Budi data": "datos de Budi",
+    "later: shared accounts": "después: cuentas compartidas",
+    "proves who you are": "confirma quién eres",
+    "in the browser": "en el navegador",
+    "verifies each request": "verifica cada petición",
+    "sign in": "inicia sesión",
+    "request + token": "petición + token",
+    "valid token: find the person": "token válido: encuentra a la persona",
+} if os.environ.get("DOCS_LANG") == "es" else {}
+
 
 def txt(s, size=30, color=PAPER, weight=NORMAL):
-    return Text(s, font=FONT, font_size=size, color=color, weight=weight)
+    return Text(ES.get(s, s), font=FONT, font_size=size, color=color, weight=weight)
 
 
 def box(title, sub=None, w=3.4, h=1.4, color=PAPER, dashed=False):
@@ -25,7 +46,10 @@ def box(title, sub=None, w=3.4, h=1.4, color=PAPER, dashed=False):
     label = VGroup(txt(title, 32, weight=BOLD))
     if sub:
         label.add(txt(sub, 24, MUTED))
-    label.arrange(DOWN, buff=0.14).move_to(r)
+    label.arrange(DOWN, buff=0.14)
+    if label.width > w - 0.4:
+        label.scale_to_fit_width(w - 0.4)
+    label.move_to(r)
     return VGroup(edge, label)
 
 

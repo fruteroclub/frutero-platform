@@ -2,7 +2,7 @@
 title: System
 description: The services, the data and the sign-in of the Frutero platform.
 ---
-import Diagram from "../../../components/Diagram.astro";
+import Diagram from "../../../../components/Diagram.astro";
 
 The magazine is a web app on Cloudflare. It calls the platform API on Railway. The API is the only service that reads and writes the platform database.
 
@@ -44,7 +44,7 @@ The API does not trust the browser. It verifies the token on each request.
 
 Budi does this today.[^1] If the club uses the same Privy app, the same person has the same Privy ID in the two products. The person signs in one time on each domain.
 
-The old club site did not verify the token in its profile functions.[^2] The new API must have a test that refuses a request without a valid token.
+The API must have a test that refuses a request without a valid token.
 
 ## Open questions
 
@@ -52,4 +52,3 @@ The old club site did not verify the token in its profile functions.[^2] The new
 - **Privy.** The allowed domains of Budi's Privy app must include `fruteroclub.com`.
 
 [^1]: Budi repository (private), `apps/api/src/auth.ts`. Privy documents this method in its [docs](https://docs.privy.io/).
-[^2]: `docs/checkpoints/2026-12-16-checkpoint.md` in the club project.
