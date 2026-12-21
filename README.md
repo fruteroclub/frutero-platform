@@ -16,7 +16,7 @@ Documentation (Spanish first, English under `/en/`): https://docs.fruteroclub.co
 
 ## Run it
 
-Requirements: pnpm 12. pnpm downloads the pinned Node version (22.24.0) for you.
+Requirements: pnpm 12.30 or newer. pnpm downloads the pinned Node version for you (Node 26 LTS, see `.node-version`). The diagrams need [uv](https://docs.astral.sh/uv/) (Python 3.14 with Manim).
 
 ```sh
 pnpm install
@@ -24,7 +24,10 @@ pnpm run docs        # docs site at http://127.0.0.1:4431
 pnpm run build
 pnpm run typecheck
 pnpm --filter @frutero/docs lint:ste
+pnpm --filter @frutero/docs diagrams   # re-render the Manim diagrams
 ```
+
+Deploy the docs (maintainers only, needs Cloudflare access): `pnpm run deploy:docs`.
 
 Use `pnpm run docs`, not `pnpm docs`: pnpm 12 has a built-in command with that name.
 
