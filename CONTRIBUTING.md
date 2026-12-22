@@ -28,4 +28,8 @@ This runs the same steps as the CI on GitHub. Maintainers can use `pnpm run ci:l
 
 ## Architecture
 
-Read the architecture decisions on the docs site before you change the repo layout, the API contract or the design system. If your change needs a new decision, propose it in an issue first.
+Read [`GLOSSARY.md`](GLOSSARY.md) and the decisions in [`docs/adr/`](docs/adr/) before you change the repo layout, the API contract or the design system. Use the glossary terms in code and docs. If your change needs a new decision, add the next numbered ADR in the same pull request.
+
+## Tests
+
+- Vitest for all packages. API tests run against a real Postgres database (Docker locally, a service container in CI). Do not mock the database.

@@ -50,6 +50,11 @@ export default defineConfig({
           translations: { en: "Project scope" },
           items: ["alcance/proposito", "alcance/plataforma-compartida", "alcance/sistema", "alcance/primer-lanzamiento"],
         },
+        {
+          label: "Cómo construimos",
+          translations: { en: "How we build" },
+          items: ["como-construimos/contratos"],
+        },
         "glosario",
       ],
     }),
