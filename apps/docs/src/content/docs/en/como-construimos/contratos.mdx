@@ -1,0 +1,57 @@
+---
+title: API contracts
+description: We write the shape of each piece of data one time. The API, the apps, the other products and the docs all use that one source.
+---
+
+A **contract** is the exact shape of data that goes between the API and an app. If the API and the app each keep a copy of that shape, the copies become different. Then something breaks and nobody sees it. Thus we write the shape one time only.
+
+## One source: Zod
+
+We write each contract with [Zod](https://zod.dev/), a TypeScript library, in the `packages/contracts` package. For example, a project submission:
+
+```ts
+export const ProjectSubmission = z.object({
+  name: z.string().max(80),
+  tagline: z.string().max(140),
+  url: z.url(),
+});
+```
+
+This one definition gives us three things:
+
+1. **Validation.** The API refuses each request that does not match the shape.
+2. **Types.** The code of each app knows the shape. If a person changes the name of a field, the type check fails before we publish.
+3. **The OpenAPI document.** We generate it. We never write it by hand.
+
+## Why OpenAPI
+
+[OpenAPI](https://www.openapis.org/) is the industry standard to describe an API in a JSON file: each address, what it accepts, what it returns and which errors it gives. It is a description, not code. The API generates it from the contracts with [`@hono/zod-openapi`](https://hono.dev/examples/zod-openapi).
+
+| For | What it gives |
+|---|---|
+| **Other products** | Budi and AgentCamp are in other repositories. Any language can generate a client from OpenAPI. Nobody copies shapes by hand. |
+| **Contributors** | The document becomes an API reference that a person can browse. It is not necessary to read the server code. |
+| **Agents** | Coding agents, MCP servers and API tools read OpenAPI directly. |
+| **Tests** | We can test that the running API agrees with its description. |
+
+## The typed client
+
+The magazine calls the API with a client that we generate from the OpenAPI document with [`openapi-fetch`](https://openapi-ts.dev/openapi-fetch/):
+
+```ts
+const { data, error } = await api.GET("/projects/{id}", {
+  params: { path: { id } },
+});
+```
+
+The code editor completes the addresses and the fields. If the contract changes, the app does not compile. The magazine never imports server code. It knows only the contract.
+
+## What we did not choose
+
+**The Hono RPC client.** It gives the same completion with fewer steps. But it works only for TypeScript code that imports the server package. The apps then depend on the API code, and Budi or other languages get nothing.
+
+**OpenAPI written by hand.** The validation and the types then become different from the document.
+
+## Summary
+
+We write the shape one time, in Zod. The API, the magazine, the other products and these docs then agree, with no more work.

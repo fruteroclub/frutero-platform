@@ -1,0 +1,57 @@
+---
+title: Contratos de la API
+description: Escribimos la forma de cada dato una sola vez. La API, las apps, los otros productos y la documentación la toman de ahí.
+---
+
+Un **contrato** es la forma exacta de un dato que pasa entre la API y una app. Si la API y la app guardan cada una su copia de esa forma, las copias se separan y algo se rompe sin avisar. Por eso la escribimos una sola vez.
+
+## Una sola fuente: Zod
+
+Escribimos cada contrato con [Zod](https://zod.dev/), una biblioteca de TypeScript, en el paquete `packages/contracts`. Por ejemplo, el envío de un proyecto:
+
+```ts
+export const ProjectSubmission = z.object({
+  name: z.string().max(80),
+  tagline: z.string().max(140),
+  url: z.url(),
+});
+```
+
+De esta definición salen tres cosas:
+
+1. **Validación.** La API rechaza cualquier petición que no cumple la forma.
+2. **Tipos.** El código de cada app conoce la forma. Si alguien cambia el nombre de un campo, la revisión de tipos falla antes de publicar.
+3. **El documento OpenAPI.** Lo generamos; nunca lo escribimos a mano.
+
+## Por qué OpenAPI
+
+[OpenAPI](https://www.openapis.org/) es el estándar de la industria para describir una API en un archivo JSON: cada dirección, qué recibe, qué devuelve y qué errores da. Es una descripción, no código. La API lo genera con [`@hono/zod-openapi`](https://hono.dev/examples/zod-openapi) a partir de los contratos.
+
+| Para quién | Qué gana |
+|---|---|
+| **Otros productos** | Budi y AgentCamp viven en otros repositorios. Cualquier lenguaje puede generar un cliente desde OpenAPI, sin copiar formas a mano. |
+| **Quien contribuye** | El documento se convierte en una referencia navegable de la API. No hace falta leer el servidor. |
+| **Agentes** | Los agentes de código, los servidores MCP y las herramientas de API leen OpenAPI directamente. |
+| **Pruebas** | Podemos probar que la API en ejecución cumple su descripción. |
+
+## El cliente tipado
+
+La revista llama a la API con un cliente que generamos desde el documento OpenAPI con [`openapi-fetch`](https://openapi-ts.dev/openapi-fetch/):
+
+```ts
+const { data, error } = await api.GET("/projects/{id}", {
+  params: { path: { id } },
+});
+```
+
+El editor completa las direcciones y los campos. Si el contrato cambia, la app no compila. La revista nunca importa código del servidor: solo conoce el contrato.
+
+## Lo que descartamos
+
+**El cliente RPC de Hono.** Da el mismo autocompletado con menos pasos, pero solo a código TypeScript que importa el paquete del servidor. Las apps dependerían del código de la API, y Budi u otros lenguajes no ganarían nada.
+
+**Escribir OpenAPI a mano.** La validación y los tipos se separarían del documento.
+
+## En resumen
+
+Escribimos la forma una vez, en Zod. La API, la revista, los otros productos y esta documentación quedan de acuerdo sin trabajo extra.
