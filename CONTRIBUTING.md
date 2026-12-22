@@ -15,10 +15,10 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `feat: ...`, `
 ## Before you open a pull request
 
 ```sh
-pnpm run build
-pnpm run typecheck
-pnpm --filter @frutero/docs lint:ste
+pnpm run ci
 ```
+
+This runs the same steps as the CI on GitHub. Maintainers can run `pnpm run ci:local` after they push: it runs the same steps and, if they pass, marks the commit with the green `check`, so the pull request can merge without waiting for GitHub Actions.
 
 ## Docs
 
