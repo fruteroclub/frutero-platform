@@ -1,0 +1,14 @@
+# Static docs site at docs.fruteroclub.com. Build first: the deploy uploads ./dist.
+name = "frutero-club-docs"
+account_id = "19b4ec91c385e4e187064f7e218de751" # Frutero
+compatibility_date = "2026-12-16"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "docs.fruteroclub.com"
+custom_domain = true
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

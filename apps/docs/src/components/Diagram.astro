@@ -4,12 +4,14 @@
 // the picture because native video controls cover the bottom of the diagram.
 interface Props { name: string; label: string }
 const { name, label } = Astro.props;
+const lang = Astro.locals.starlightRoute.lang === "en" ? "en" : "es";
+const t = lang === "en" ? { play: "Play", pause: "Pause", replay: "Replay" } : { play: "Reproducir", pause: "Pausar", replay: "Repetir" };
 ---
 <figure class="diagram not-content">
-  <video muted playsinline preload="none" poster={`/diagrams/${name}.png`} aria-label={label}>
-    <source src={`/diagrams/${name}.mp4`} type="video/mp4" />
+  <video muted playsinline preload="none" poster={`/diagrams/${lang}/${name}.png`} aria-label={label}>
+    <source src={`/diagrams/${lang}/${name}.mp4`} type="video/mp4" />
   </video>
-  <figcaption><span><slot /></span><button type="button">Play</button></figcaption>
+  <figcaption><span><slot /></span><button type="button" data-play={t.play} data-pause={t.pause} data-replay={t.replay}>{t.play}</button></figcaption>
 </figure>
 
 <script>
@@ -19,10 +21,10 @@ const { name, label } = Astro.props;
     button.addEventListener("click", () => {
       if (!video.paused) return video.pause();
       if (video.ended) video.currentTime = 0;
-      video.play().catch(() => { button.textContent = "Play"; });
+      video.play().catch(() => { button.textContent = button.dataset.play!; });
     });
-    video.addEventListener("play", () => { button.textContent = "Pause"; });
-    video.addEventListener("pause", () => { button.textContent = video.ended ? "Replay" : "Play"; });
-    video.addEventListener("ended", () => { button.textContent = "Replay"; });
+    video.addEventListener("play", () => { button.textContent = button.dataset.pause!; });
+    video.addEventListener("pause", () => { button.textContent = video.ended ? button.dataset.replay! : button.dataset.play!; });
+    video.addEventListener("ended", () => { button.textContent = button.dataset.replay!; });
   });
 </script>
