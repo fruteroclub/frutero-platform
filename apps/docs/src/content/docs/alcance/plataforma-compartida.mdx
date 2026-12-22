@@ -1,0 +1,40 @@
+---
+title: Plataforma compartida
+description: Lo que Budi, Frutero Club y AgentCamp tienen en común, y lo que existe hoy.
+---
+import Diagram from "../../../components/Diagram.astro";
+
+Budi, Frutero Club y AgentCamp son un solo ecosistema. Cada persona tiene una cuenta. Cada producto es una puerta distinta a la misma plataforma.
+
+<Diagram name="one-person" label="Dos registros separados, uno en Budi y otro en el club, se convierten en un solo registro de persona que comparten Budi, el club y AgentCamp.">
+Hoy, Budi y el club guardan cada uno un registro de la misma persona. La plataforma guarda uno solo y todos los productos lo usan.
+</Diagram>
+
+## Qué compartimos
+
+| Recurso | Estado hoy | Qué falta hacer |
+|---|---|---|
+| **Cuentas** | **En producción** en Budi, con Privy[^1] | Separar a la persona de su plan, sus pagos y sus datos de Workspace en Budi. |
+| **Budi Workspace** | **En producción**, pero solo lo usan las ejecuciones de Budi[^2] | Construir la versión que una persona puede abrir. |
+| **Budi Agent** | **En producción**: busca empleos y prepara postulaciones | Permitir que otros productos lo llamen, sin copiarlo. |
+| **Budi Engine** | **En producción** para las ejecuciones de Budi. La versión para Workspace está **planeada**[^3] | Compartirlo a través del Workspace. |
+| **Reputación** | **Construida** como contratos en Budi para Stellar[^4] | Conectarla a la cuenta compartida. |
+| **Proyectos** | **Planeado** | Construirlo primero, como el Directorio de Builders. |
+
+## Reglas
+
+1. **La plataforma guarda lo que necesitan dos o más productos.** Los demás datos se quedan en el producto que los usa.
+2. **Los productos llaman a la API de la plataforma.** No leen su base de datos.
+3. **Un producto no debe tirar a otro.** Por eso la plataforma es un servicio nuevo y no una parte de la API de Budi.
+4. **Cada producto pide su propio consentimiento.** Tener una sola cuenta no le da a un producto derecho a ver los datos de otro.
+
+## ¿Por qué no ampliar la API de Budi?
+
+Sería más rápido la primera semana y peor después. En Budi, una sola tabla, `users`, guarda a la persona, el plan, el cliente de Stripe y el volumen del Workspace.[^1] Si el club usara esa tabla, cada cambio del club pondría en riesgo un producto con planes de pago.
+
+Un servicio aparte tiene un costo: durante un tiempo, el registro de la persona existe en dos lugares. Aceptamos ese costo hasta que Budi pase sus cuentas a la plataforma.
+
+[^1]: Repositorio de Budi (privado), `apps/api/src/db/schema.ts` y `apps/api/src/auth.ts`, consultados el 19 de diciembre de 2026. Consulta también la [arquitectura de Budi](https://docs.budi.lat/architecture/overview/).
+[^2]: Repositorio de Budi, `apps/api/src/workspace/`. La versión que una persona puede abrir es un borrador de alcance del 9 de diciembre de 2026.
+[^3]: Proyecto Budi, `workstreams/budi-workspace/docs/workspace-engine-scope.md`.
+[^4]: [Budi para Stellar](https://stellar.budi.lat), contratos `reputacion` e `insignias` en `poktalabs/budi-stellar`.

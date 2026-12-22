@@ -9,22 +9,27 @@
     "preview": "astro preview",
     "typecheck": "astro sync && astro check",
     "lint:ste": "node scripts/check-ste.mjs",
-    "diagrams": "sh diagrams/render.sh"
+    "diagrams": "sh diagrams/render.sh",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.6",
-    "astro": "^7.4.0",
-    "sharp": "^0.35.5"
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.11",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "4.176.0"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "22.24.0",
+      "version": "26.15.1",
       "onFail": "download"
     }
+  },
+  "engines": {
+    "node": ">=26.15.1"
   }
 }

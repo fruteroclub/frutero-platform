@@ -1,0 +1,54 @@
+---
+title: Sistema
+description: Los servicios, los datos y el inicio de sesión de la plataforma de Frutero.
+---
+import Diagram from "../../../components/Diagram.astro";
+
+La revista es una aplicación web en Cloudflare. Llama a la API de la plataforma, que está en Railway. La API es el único servicio que lee y escribe en la base de datos de la plataforma.
+
+<Diagram name="system" label="La revista en Cloudflare llama a la API de la plataforma en Railway, que usa su propia base de datos Postgres. La API de Budi y su base de datos siguen separadas. Una línea punteada muestra que Budi se conecta a la plataforma después.">
+Las líneas continuas son parte del primer lanzamiento. La línea punteada llega después, cuando Budi use las cuentas compartidas.
+</Diagram>
+
+## Servicios
+
+| Servicio | Función | Tecnología | Estado |
+|---|---|---|---|
+| **Revista** | Muestra las ediciones y el directorio | Astro en Cloudflare, en `fruteroclub.com` | **Planeado** |
+| **API de la plataforma** | Guarda personas, proyectos y ediciones | Hono y Drizzle en Railway | **Planeado** |
+| **Base de datos de la plataforma** | Almacena los datos de la plataforma | Postgres en Railway | **Planeado** |
+| **API de Budi** | Hace funcionar Budi | Hono, Drizzle y Postgres en Railway | **En producción** |
+
+Usamos la misma tecnología que la API de Budi. El equipo ya la conoce y el código puede pasar de un repositorio a otro.
+
+## Datos del primer lanzamiento
+
+| Registro | Qué guarda | Quién puede cambiarlo |
+|---|---|---|
+| **Persona** | ID de Privy, nombre, correo, fecha de consentimiento | La persona |
+| **Proyecto** | Nombre, descripción de una línea, enlace, builder, estado de revisión | El builder, hasta la revisión. Después, un editor. |
+| **Edición** | Fecha, tipo (diaria o de miembros), notas en orden | Un editor |
+
+El correo es privado. La API pública nunca lo devuelve.
+
+## Inicio de sesión
+
+<Diagram name="sign-in" label="La persona inicia sesión con Privy. Privy le da un token a la revista. La revista envía el token a la API de la plataforma. La API verifica el token y encuentra a la persona.">
+La API no confía en el navegador. Verifica el token en cada petición.
+</Diagram>
+
+1. La persona inicia sesión con Privy.
+2. Privy le da a la revista un token de acceso.
+3. La revista envía el token a la API de la plataforma.
+4. La API verifica el token y encuentra a la persona por su ID de Privy.
+
+Budi ya funciona así.[^1] Si el club usa la misma aplicación de Privy, la persona tiene el mismo ID en los dos productos. Inicia sesión una vez en cada dominio.
+
+La API debe tener una prueba que rechace las peticiones sin un token válido.
+
+## Preguntas abiertas
+
+- **Ediciones diarias.** Falta decidir si un editor aprueba cada edición antes de publicarla. Recomendamos que sí para las primeras.
+- **Privy.** Los dominios permitidos de la aplicación de Privy de Budi deben incluir `fruteroclub.com`.
+
+[^1]: Repositorio de Budi (privado), `apps/api/src/auth.ts`. Privy explica este método en su [documentación](https://docs.privy.io/).
