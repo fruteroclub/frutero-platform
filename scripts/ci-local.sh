@@ -23,8 +23,9 @@ pnpm run ci
 # Tell GitHub Actions to skip this commit, but only if it is not pushed yet:
 # never rewrite a commit that is already on a remote.
 if [ -z "$(git branch -r --contains HEAD)" ]; then
-  if ! git log -1 --format=%B | grep -q '^skip-checks: true$'; then
-    git commit --quiet --amend --no-edit --trailer "skip-checks: true"
+  msg=$(git log -1 --format=%B)
+  if ! grep -qF '[skip ci]' <<<"$msg"; then
+    git commit --quiet --amend -m "$msg" -m "[skip ci]"
   fi
 else
   echo "ci:local: HEAD is already pushed, so GitHub Actions may also run for it." >&2
