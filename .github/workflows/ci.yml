@@ -26,7 +26,5 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
-      - run: pnpm run typecheck
-      - run: pnpm --filter @frutero/docs lint:ste
+      # The same steps as "pnpm run ci:local" (see package.json "ci").
+      - run: pnpm run ci
