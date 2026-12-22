@@ -5,7 +5,7 @@
 # MANIM overrides the command, for example: MANIM=/path/to/.venv/bin/manim pnpm diagrams
 set -eu
 cd "$(dirname "$0")"
-MANIM="${MANIM:-uvx --python 3.12 manim}"
+MANIM="${MANIM:-uvx --python 3.14 manim}"
 OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT
 for lang in ${DOCS_LANG:-es en}; do
 export DOCS_LANG="$lang"; mkdir -p "../public/diagrams/$lang"
