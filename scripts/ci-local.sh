@@ -1,35 +1,38 @@
 #!/usr/bin/env bash
-# Run the CI checks on this machine and, if they pass, mark the pushed commit
-# with the same green "check" that GitHub Actions gives. Maintainers only:
-# posting a commit status needs write access to the repository.
+# Run the CI checks on this machine, push, and mark the commit with the same
+# green "check" that GitHub Actions gives. GitHub Actions then does not run
+# for that commit, so the pull request can merge at once.
+# Maintainers only: posting a commit status needs write access.
+#
+# Use it instead of "git push": commit, then run "pnpm run ci:local".
 set -euo pipefail
 
-sha=$(git rev-parse HEAD)
 branch=$(git rev-parse --abbrev-ref HEAD)
+case "$branch" in
+  main|staging) echo "ci:local: run it on a work branch, not $branch." >&2; exit 1 ;;
+esac
 
 # The status must describe exactly the code that is on GitHub.
 if [ -n "$(git status --porcelain)" ]; then
-  echo "ci:local: commit or stash your changes first; the check must match the pushed commit." >&2
-  exit 1
-fi
-git fetch --quiet origin "$branch"
-if [ "$(git rev-parse "origin/$branch")" != "$sha" ]; then
-  echo "ci:local: push $branch first; origin/$branch is not at $sha." >&2
+  echo "ci:local: commit or stash your changes first." >&2
   exit 1
 fi
 
-repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-post() {
-  gh api --silent "repos/$repo/statuses/$sha" \
-    -f state="$1" -f context=check -f description="$2"
-}
+pnpm run ci
 
-post pending "Running on a maintainer machine"
-if pnpm run ci; then
-  post success "Passed on a maintainer machine ($(gh api user --jq .login))"
-  echo "ci:local: check passed and posted for $sha"
+# Tell GitHub Actions to skip this commit, but only if it is not pushed yet:
+# never rewrite a commit that is already on a remote.
+if [ -z "$(git branch -r --contains HEAD)" ]; then
+  if ! git log -1 --format=%B | grep -q '^skip-checks: true$'; then
+    git commit --quiet --amend --no-edit --trailer "skip-checks: true"
+  fi
 else
-  post failure "Failed on a maintainer machine"
-  echo "ci:local: check failed" >&2
-  exit 1
+  echo "ci:local: HEAD is already pushed, so GitHub Actions may also run for it." >&2
 fi
+
+git push --quiet -u origin "$branch"
+sha=$(git rev-parse HEAD)
+repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh api --silent "repos/$repo/statuses/$sha" -f state=success -f context=check \
+  -f description="Passed on a maintainer machine ($(gh api user --jq .login))"
+echo "ci:local: check passed and posted for $sha"
