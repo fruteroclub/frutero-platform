@@ -1,0 +1,21 @@
+# Local Postgres for development and tests. Port 5441, so it does not clash with a Postgres on 5432.
+name: frutero-platform
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: frutero
+      POSTGRES_PASSWORD: frutero
+      POSTGRES_DB: frutero
+    ports:
+      - "127.0.0.1:5441:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      # -h: the server that runs the init scripts has no TCP, so this waits for the real one.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "frutero", "-d", "frutero_test"]
+      interval: 1s
+      retries: 30
+volumes:
+  db-data:

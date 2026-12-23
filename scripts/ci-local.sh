@@ -18,6 +18,8 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+# The API tests need the local Postgres.
+pnpm run db:up
 pnpm run ci
 
 # Tell GitHub Actions to skip this commit, but only if it is not pushed yet:

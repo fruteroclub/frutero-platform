@@ -15,6 +15,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `feat: ...`, `
 ## Before you open a pull request
 
 ```sh
+pnpm run db:up   # local Postgres for the API tests (needs Docker)
 pnpm run ci
 ```
 
