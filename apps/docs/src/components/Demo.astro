@@ -1,0 +1,24 @@
+---
+// Shows the same components on each ground, so one look tells if they work everywhere.
+interface Props {
+  /** The grounds to draw: "paper", "black", or the name of a topic for a coloured block. */
+  on?: string[];
+  stack?: boolean;
+}
+const { on = ["paper", "black"], stack = false } = Astro.props;
+const grounds = on.map((g) => (g === "paper" || g === "black" ? { surface: `fc-${g}`, topic: undefined } : { surface: "fc-fill", topic: g }));
+// Rendered once and repeated: a slot can only be drawn one time.
+const parts = await Astro.slots.render("default");
+---
+
+<div class="demo not-content">
+  {grounds.map((g) => <div class:list={[g.surface, "ground", { stack }]} data-topic={g.topic} set:html={parts} />)}
+</div>
+
+<style>
+  .demo { display: grid; gap: var(--fc-space-3); margin-block: 1.5rem; }
+  .ground { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fc-space-4); padding: var(--fc-space-6); border-radius: var(--fc-radius-block); border: 1px solid var(--sl-color-gray-5); }
+  .fc-fill { border-color: transparent; }
+  .stack { display: grid; align-items: start; justify-items: stretch; }
+  .ground > :global(p) { margin: 0; }
+</style>

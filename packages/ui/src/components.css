@@ -1,0 +1,74 @@
+/* Components read their ground (surfaces.css) through a few properties:
+   --fc-block-fill and --fc-block-ink exist only on a coloured block, --fc-soft, --fc-alert and --fc-focus on every ground. */
+.fc-button, .fc-link, .fc-field input { -webkit-tap-highlight-color: transparent; }
+.fc-button:focus-visible, .fc-link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.fc-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--fc-space-2);
+  min-height: 2.75rem; padding: var(--fc-space-2) var(--fc-space-6); box-sizing: border-box;
+  border: 2px solid transparent; border-radius: var(--fc-radius-control); background: none; color: inherit;
+  font: 700 1rem/1.2 var(--fc-font-display); text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.fc-button-primary { --fill: var(--fc-block-fill, var(--fc-primary-fill)); --ink: var(--fc-block-ink, var(--fc-primary-on-fill)); background: var(--fill); color: var(--ink); }
+/* The ring sits outside the button, on the ground, so it takes the ground's text colour. */
+.fc-button-primary:focus-visible { outline-color: var(--fc-ink, currentColor); }
+.fc-button-secondary { border-color: currentColor; }
+.fc-button-quiet { padding-inline: var(--fc-space-3); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+@media (hover: hover) {
+  .fc-button-primary:not(:disabled):hover { background: color-mix(in srgb, var(--fill) 84%, var(--ink)); }
+  .fc-button:not(.fc-button-primary, :disabled):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+}
+.fc-button-primary:not(:disabled):active { background: color-mix(in srgb, var(--fill) 76%, var(--ink)); }
+.fc-button:disabled { background: none; border: 2px dashed currentColor; color: var(--fc-soft, inherit); text-decoration: none; cursor: not-allowed; }
+
+/* One thin line in the text's own colour, as most magazines do: a line in a topic's colour is too faint in yellow or green.
+   The topic's colour arrives on hover, as a block. For links inside running text; headlines, cards and menus need no line. */
+.fc-link { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) {
+  .fc-link:hover { background: var(--fc-block-fill, var(--fc-topic-fill, var(--fc-primary-fill))); color: var(--fc-block-ink, var(--fc-topic-on-fill, var(--fc-primary-on-fill))); text-decoration-color: transparent; }
+}
+
+.fc-text { margin: 0; overflow-wrap: break-word; }
+.fc-text-cover, .fc-text-title, .fc-text-section, .fc-text-story { font-family: var(--fc-font-display); text-wrap: balance; }
+.fc-text-cover { font-size: var(--fc-size-cover); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.fc-text-title { font-size: var(--fc-size-title); font-weight: 800; line-height: 1.03; letter-spacing: -0.03em; }
+.fc-text-section { font-size: var(--fc-size-section); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+.fc-text-story { font-size: var(--fc-size-story); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.fc-text-reading { max-width: 38rem; font: 400 var(--fc-size-reading)/1.6 var(--fc-font-reading); text-wrap: pretty; }
+.fc-text-body { font: 400 var(--fc-size-body)/1.55 var(--fc-font-interface); }
+.fc-text-detail { font: 500 var(--fc-size-detail)/1.45 var(--fc-font-interface); color: var(--fc-soft, inherit); }
+
+.fc-field { display: grid; gap: var(--fc-space-2); font-family: var(--fc-font-interface); }
+.fc-field label { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.fc-field p { margin: 0; font-size: var(--fc-size-detail); line-height: 1.45; }
+.fc-field-hint { color: var(--fc-soft, inherit); }
+.fc-field input {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: var(--fc-space-2) var(--fc-space-3);
+  border: 1px solid var(--fc-soft, currentColor); border-radius: var(--fc-radius-control); background: transparent; color: inherit;
+  /* 1rem or more, or iOS zooms the page when the field gets focus. */
+  font: 400 var(--fc-size-body)/1.4 var(--fc-font-interface);
+}
+.fc-field input::placeholder { color: var(--fc-soft, inherit); opacity: 1; }
+.fc-field input[aria-invalid="true"] { border-color: var(--fc-alert, currentColor); }
+/* The border changes colour and doubles, so the change does not depend on colour. The inner shadow adds the second pixel without moving the text.
+   It wins over the red of an invalid field, whose message stays below. The clear outline appears in forced-colours mode. */
+.fc-field input:focus { border-color: var(--fc-focus, currentColor); box-shadow: inset 0 0 0 1px var(--fc-focus, currentColor); outline: 2px solid transparent; }
+.fc-field input:disabled { border-style: dashed; color: var(--fc-soft, inherit); cursor: not-allowed; }
+.fc-field-error { display: flex; align-items: flex-start; gap: var(--fc-space-2); font-weight: 600; }
+.fc-field-error svg { flex: none; width: 1.1em; height: 1.1em; margin-top: 0.17em; fill: var(--fc-alert, currentColor); }
+.fc-field-error path { stroke: var(--fc-ground-black); stroke-width: 2; stroke-linecap: round; }
+
+.fc-badge {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.75em 0.25em 0.6em; border: 2px solid transparent; border-radius: var(--fc-radius-pill);
+  background: var(--fc-block-fill, var(--fill, transparent)); color: var(--fc-block-ink, var(--ink, inherit));
+  font: 600 0.875rem/1.3 var(--fc-font-interface); white-space: nowrap;
+}
+.fc-badge svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.fc-badge-member { --fill: var(--fc-topic-fill); --ink: var(--fc-topic-on-fill); }
+.fc-badge-pending { --fill: var(--fc-yellow-fill); --ink: var(--fc-yellow-on-fill); }
+.fc-badge-approved { --fill: var(--fc-green-fill); --ink: var(--fc-green-on-fill); }
+.fc-badge-rejected { --fill: var(--fc-alert-fill); --ink: var(--fc-alert-on-fill); }
+.fc-badge-unpublished { border-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) { .fc-button { transition: none; } }

@@ -32,8 +32,28 @@ describe("text contrast is WCAG AA", () => {
   });
 });
 
+it("the pressed main button keeps its text readable", () => {
+  const { fill, "on-fill": ink } = tokens.color[tokens.role.primary];
+  const mix = (a, b, share) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share)).toString(16).padStart(2, "0")).join("");
+  expect(contrast(mix(fill, ink, 0.76), ink)).toBeGreaterThanOrEqual(AA);
+});
+
+it.each(["alert", "primary"])("a field border in the %s colour is visible on paper and on black", (role) => {
+  const { fill, mark } = tokens.color[tokens.role[role]];
+  expect(contrast(mark, tokens.ground.paper)).toBeGreaterThanOrEqual(3);
+  expect(contrast(fill, tokens.ground.black)).toBeGreaterThanOrEqual(3);
+});
+
 it("each topic has its own colour, and none uses the alert colour", () => {
   const hues = Object.values(tokens.topic);
   expect(new Set(hues).size).toBe(hues.length);
   expect(hues).not.toContain(tokens.role.alert);
+});
+
+it("every custom property that components.css reads exists", () => {
+  const read = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
+  const css = read("components.css");
+  const defined = new Set([...`${read("tokens.css")}${read("surfaces.css")}${css}`.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
+  const missing = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((name) => !defined.has(name));
+  expect(missing).toEqual([]);
 });

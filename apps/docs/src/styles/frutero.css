@@ -41,8 +41,8 @@ site-search dialog::backdrop { background-color: color-mix(in srgb, var(--fc-gro
 #starlight__search input:focus-visible { outline: 2px solid var(--fc-primary-fill); }
 /* The selected section is always an orange fill with black text. */
 .sidebar-content [aria-current="page"], .sidebar-content [aria-current="page"]:is(:hover, :focus) { background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); }
-.sl-markdown-content a:not(:where(.not-content *)) { color: var(--sl-color-white); text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
-.sl-markdown-content a:not(:where(.not-content *)):hover { text-decoration-thickness: 0.24em; }
+.sl-markdown-content a:not(:where(.not-content *)) { color: var(--sl-color-white); text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.sl-markdown-content a:not(:where(.not-content *)):hover { background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); text-decoration-color: transparent; }
 starlight-toc a[aria-current="true"] { color: var(--sl-color-white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-decoration-thickness: 0.16em; text-underline-offset: 0.3em; }
 /* Display voice shared with Budi: same file, weights and tracking as @budi/design-system. */
 h1, h2, h3, .site-title { font-family: var(--fc-font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
