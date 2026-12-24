@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { toCss } from "../scripts/build-tokens.mjs";
+import { projectColors } from "../src/project-color.ts";
 import tokens from "../src/tokens.json" with { type: "json" };
 
 const luminance = (hex) => {
@@ -56,4 +57,8 @@ it("every custom property that components.css reads exists", () => {
   const defined = new Set([...`${read("tokens.css")}${read("surfaces.css")}${css}`.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
   const missing = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((name) => !defined.has(name));
   expect(missing).toEqual([]);
+});
+
+it("a Project can get every colour except the alert one", () => {
+  expect([...projectColors].sort()).toEqual(Object.keys(tokens.color).filter((c) => c !== tokens.role.alert).sort());
 });

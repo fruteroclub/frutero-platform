@@ -1,0 +1,51 @@
+---
+title: Cards
+description: The Project card and the Builder card, for the directory and the articles.
+---
+import { BuilderCard, ProjectCard } from "@frutero/ui";
+import Demo from "../../../../components/Demo.astro";
+
+You recognize a project by its color and its name. You recognize a builder by their face and by the help that they offer. The data on this page is an example.
+
+## Project card
+
+<Demo cards on={["paper"]}>
+  <ProjectCard projectId="p1" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
+  <ProjectCard projectId="p2" name="A project with a name that is much longer than usual" tagline="The name goes to the next line and the card grows. Nothing is cut." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico" }} />
+  <ProjectCard projectId="p3" name="No builder page" tagline="The name of the builder is not a link." href="#p" builder={{ name: "Name Surname" }} />
+  <ProjectCard projectId="p4" name="Project with a builder photo" tagline="The photo is optional. Without it, the card shows the initials." href="#p" builder={{ name: "Name Surname", href: "#builder", photo: "/favicon.svg", country: "Mexico", memberLabel: "Member" }} />
+  <ProjectCard projectId="p5" name="Alone" tagline="Without a builder, for the page of that builder." href="#p" />
+</Demo>
+
+- **The color comes from the project identifier.** No person selects it, and it never changes. It can be one of five colors, but not red.
+- **All the card opens the project.** The name of the builder opens the builder page.
+- **The name grows with the card.** Thus an almost empty directory does not look empty:
+
+<Demo cards on={["black"]}>
+  <ProjectCard projectId="p1" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
+</Demo>
+
+## Builder card
+
+<Demo cards on={["paper", "black"]}>
+  <BuilderCard name="Name Surname" handle="usuario" href="#builder" photo="/favicon.svg" country="Mexico" memberLabel="Member" bio="A short biography: what they build, where, and for whom." offers={{ label: "I can help with", items: ["Product design", "User interviews", "Astro"] }} needs={{ label: "I need help with", items: ["Sales", "Accounting"] }} />
+  <BuilderCard name="Name Surname" handle="usuario" href="#builder" country="Mexico" offers={{ label: "I can help with", items: ["Product design"] }} />
+</Demo>
+
+- **Green is the help that they offer, and yellow is the help that they need.** The words are always there with the color.
+- **The card does not show missing data.** Without a photo, it shows the initials. An empty list does not show, and its title does not show.
+- **Give three topics for each list.** The full list goes on the builder page.
+
+## How to use them
+
+```tsx
+<ProjectCard
+  projectId={project.id}
+  name={project.name}
+  tagline={project.tagline}
+  href={`/proyectos/${project.slug}`}
+  builder={{ name, href, photo, country, memberLabel }}
+/>
+```
+
+`projectColor(id)` gives the same color for the project page. Use `BuilderCard` in the same way.

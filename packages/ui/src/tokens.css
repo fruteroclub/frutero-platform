@@ -66,3 +66,8 @@
 [data-topic="money"] { --fc-topic-fill: var(--fc-green-fill); --fc-topic-on-fill: var(--fc-green-on-fill); --fc-topic-mark: var(--fc-green-mark); }
 [data-topic="calls"] { --fc-topic-fill: var(--fc-yellow-fill); --fc-topic-on-fill: var(--fc-yellow-on-fill); --fc-topic-mark: var(--fc-yellow-mark); }
 [data-topic="members"] { --fc-topic-fill: var(--fc-violet-fill); --fc-topic-on-fill: var(--fc-violet-on-fill); --fc-topic-mark: var(--fc-violet-mark); }
+[data-color="orange"] { --fc-topic-fill: var(--fc-orange-fill); --fc-topic-on-fill: var(--fc-orange-on-fill); --fc-topic-mark: var(--fc-orange-mark); }
+[data-color="magenta"] { --fc-topic-fill: var(--fc-magenta-fill); --fc-topic-on-fill: var(--fc-magenta-on-fill); --fc-topic-mark: var(--fc-magenta-mark); }
+[data-color="yellow"] { --fc-topic-fill: var(--fc-yellow-fill); --fc-topic-on-fill: var(--fc-yellow-on-fill); --fc-topic-mark: var(--fc-yellow-mark); }
+[data-color="green"] { --fc-topic-fill: var(--fc-green-fill); --fc-topic-on-fill: var(--fc-green-on-fill); --fc-topic-mark: var(--fc-green-mark); }
+[data-color="violet"] { --fc-topic-fill: var(--fc-violet-fill); --fc-topic-on-fill: var(--fc-violet-on-fill); --fc-topic-mark: var(--fc-violet-mark); }

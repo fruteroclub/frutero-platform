@@ -14,10 +14,12 @@ export function toCss(tokens) {
   for (const [name, hue] of Object.entries(role))
     for (const shade of Object.keys(color[hue])) lines.push(`  --fc-${name}-${shade}: var(--fc-${hue}-${shade});`);
   // data-topic sets the colours of everything inside it, so a component never names a hue.
-  const topics = Object.entries(topic).map(([name, hue]) => {
-    const set = Object.keys(color[hue]).map((shade) => `--fc-topic-${shade}: var(--fc-${hue}-${shade});`);
-    return `[data-topic="${name}"] { ${set.join(" ")} }`;
-  });
+  // data-color does the same for a Project, whose colour must not change when a topic's does.
+  const rule = (selector, hue) => `${selector} { ${Object.keys(color[hue]).map((shade) => `--fc-topic-${shade}: var(--fc-${hue}-${shade});`).join(" ")} }`;
+  const topics = [
+    ...Object.entries(topic).map(([name, hue]) => rule(`[data-topic="${name}"]`, hue)),
+    ...Object.keys(color).filter((hue) => hue !== role.alert).map((hue) => rule(`[data-color="${hue}"]`, hue)),
+  ];
   return `/* Generated from tokens.json by "pnpm --filter @frutero/ui tokens". Do not edit. */\n:root {\n${lines.join("\n")}\n}\n${topics.join("\n")}\n`;
 }
 

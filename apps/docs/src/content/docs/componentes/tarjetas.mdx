@@ -1,0 +1,51 @@
+---
+title: Tarjetas
+description: La tarjeta de Proyecto y la de Builder, para el directorio y las notas.
+---
+import { BuilderCard, ProjectCard } from "@frutero/ui";
+import Demo from "../../../components/Demo.astro";
+
+Un proyecto se reconoce por su color y su nombre. Un builder se reconoce por su cara y por lo que ofrece. Los datos de esta página son ejemplos.
+
+## Tarjeta de Proyecto
+
+<Demo cards on={["paper"]}>
+  <ProjectCard projectId="p1" name="Nombre corto" tagline="Una línea que dice qué hace y para quién." href="#p" builder={{ name: "Nombre Apellido", href: "#builder", country: "México", memberLabel: "Miembro" }} />
+  <ProjectCard projectId="p2" name="Un proyecto con un nombre bastante más largo de lo normal" tagline="El nombre baja de renglón y la tarjeta crece. Nada se corta." href="#p" builder={{ name: "Nombre Apellido", href: "#builder", country: "México" }} />
+  <ProjectCard projectId="p3" name="Sin página del builder" tagline="El nombre del builder no es un enlace." href="#p" builder={{ name: "Nombre Apellido" }} />
+  <ProjectCard projectId="p4" name="Proyecto con foto del builder" tagline="La foto es opcional. Sin ella van las iniciales." href="#p" builder={{ name: "Nombre Apellido", href: "#builder", photo: "/favicon.svg", country: "México", memberLabel: "Miembro" }} />
+  <ProjectCard projectId="p5" name="Solo" tagline="Sin builder, para la página del propio builder." href="#p" />
+</Demo>
+
+- **El color sale del identificador del proyecto.** Nadie lo elige y nunca cambia. Son los cinco colores, sin el rojo.
+- **Toda la tarjeta lleva al proyecto.** El nombre del builder lleva a su página.
+- **El nombre crece con la tarjeta.** Así un directorio casi vacío no se ve vacío:
+
+<Demo cards on={["black"]}>
+  <ProjectCard projectId="p1" name="Nombre corto" tagline="Una línea que dice qué hace y para quién." href="#p" builder={{ name: "Nombre Apellido", href: "#builder", country: "México", memberLabel: "Miembro" }} />
+</Demo>
+
+## Tarjeta de Builder
+
+<Demo cards on={["paper", "black"]}>
+  <BuilderCard name="Nombre Apellido" handle="usuario" href="#builder" photo="/favicon.svg" country="México" memberLabel="Miembro" bio="Una biografía corta: qué construye, desde dónde y para quién." offers={{ label: "Puedo ayudar con", items: ["Diseño de producto", "Entrevistas con usuarios", "Astro"] }} needs={{ label: "Busco ayuda con", items: ["Ventas", "Contabilidad"] }} />
+  <BuilderCard name="Nombre Apellido" handle="usuario" href="#builder" country="México" offers={{ label: "Puedo ayudar con", items: ["Diseño de producto"] }} />
+</Demo>
+
+- **Verde es lo que ofrece y amarillo lo que busca.** Las palabras siempre acompañan al color.
+- **Lo que falta no se muestra.** Sin foto van las iniciales. Una lista vacía no aparece, ni su título.
+- **Pasa tres temas por lista.** La lista completa va en la página del builder.
+
+## Cómo se usan
+
+```tsx
+<ProjectCard
+  projectId={project.id}
+  name={project.name}
+  tagline={project.tagline}
+  href={`/proyectos/${project.slug}`}
+  builder={{ name, href, photo, country, memberLabel }}
+/>
+```
+
+`projectColor(id)` da el mismo color para la página del proyecto. La tarjeta de Builder se usa igual, con `BuilderCard`.

@@ -60,7 +60,7 @@ export default defineConfig({
         {
           label: "Componentes",
           translations: { en: "Components" },
-          items: ["componentes/tokens", "componentes/basicos"],
+          items: ["componentes/tokens", "componentes/basicos", "componentes/tarjetas"],
         },
         "glosario",
       ],
