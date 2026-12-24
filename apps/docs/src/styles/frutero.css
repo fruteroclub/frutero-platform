@@ -1,25 +1,57 @@
 @font-face { font-family: "IBM Plex Mono"; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+/* Every colour comes from @frutero/ui. Greys are mixes of the ground and its text, so there is no second palette here. */
 :root {
   --sl-font: var(--fc-font-interface);
   --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --sl-content-width: 46rem;
-  --sl-color-accent-low: #3a0a30; --sl-color-accent: #c4088f; --sl-color-accent-high: #ff9fe0;
-  --sl-color-white: #fffbf5; --sl-color-gray-1: #f9f5ef; --sl-color-gray-2: #d6cede; --sl-color-gray-3: #b3a9c9;
-  --sl-color-gray-4: #7d7295; --sl-color-gray-5: #332a4b; --sl-color-gray-6: #1c1329; --sl-color-black: #110b1a;
 }
+/* Black ground: the dark theme, and the header in both themes. */
+:root, .page > .header {
+  --sl-color-white: var(--fc-text-on-black); --sl-color-gray-1: var(--fc-text-on-black); --sl-color-gray-2: var(--fc-text-on-black-soft);
+  --sl-color-gray-3: color-mix(in srgb, var(--fc-text-on-black) 72%, var(--fc-ground-black));
+  --sl-color-gray-4: color-mix(in srgb, var(--fc-text-on-black) 48%, var(--fc-ground-black));
+  --sl-color-gray-5: color-mix(in srgb, var(--fc-text-on-black) 22%, var(--fc-ground-black));
+  --sl-color-gray-6: var(--fc-ground-graphite); --sl-color-black: var(--fc-ground-black);
+  --sl-color-accent-low: color-mix(in srgb, var(--fc-primary-fill) 22%, var(--fc-ground-black));
+  --sl-color-accent: var(--fc-primary-fill); --sl-color-accent-high: var(--fc-primary-fill);
+  --sl-color-text: var(--sl-color-gray-2); --sl-color-text-accent: var(--fc-primary-fill); --sl-color-text-invert: var(--fc-primary-on-fill);
+  --sl-color-bg: var(--fc-ground-black); --sl-color-bg-nav: var(--fc-ground-black); --sl-color-bg-sidebar: var(--fc-ground-black);
+  --sl-color-hairline-light: var(--sl-color-gray-5); --sl-color-hairline: var(--sl-color-gray-5); --sl-color-hairline-shade: var(--sl-color-gray-5);
+  --page-grain: var(--fc-grain-black);
+}
+/* Paper ground. Text is always black here: orange appears as fills and underlines. */
 :root[data-theme="light"] {
-  --sl-color-accent-low: #f7d9ee; --sl-color-accent: #c4088f; --sl-color-accent-high: #7d055b;
-  --sl-color-white: #11091e; --sl-color-gray-1: #1c1329; --sl-color-gray-2: #332a4b; --sl-color-gray-3: #5b5170;
-  --sl-color-gray-4: #6f6684; --sl-color-gray-5: #dcd3c4; --sl-color-gray-6: #ece6dd; --sl-color-gray-7: #f3ede4; --sl-color-black: #f9f5ef;
+  --sl-color-white: var(--fc-text-on-paper); --sl-color-gray-1: var(--fc-text-on-paper);
+  --sl-color-gray-2: color-mix(in srgb, var(--fc-text-on-paper) 88%, var(--fc-ground-paper));
+  --sl-color-gray-3: var(--fc-text-on-paper-soft);
+  --sl-color-gray-4: color-mix(in srgb, var(--fc-text-on-paper) 58%, var(--fc-ground-paper));
+  --sl-color-gray-5: color-mix(in srgb, var(--fc-text-on-paper) 20%, var(--fc-ground-paper));
+  --sl-color-gray-6: color-mix(in srgb, var(--fc-text-on-paper) 7%, var(--fc-ground-paper));
+  --sl-color-gray-7: var(--fc-ground-paper); --sl-color-black: var(--fc-ground-paper);
+  --sl-color-accent-low: color-mix(in srgb, var(--fc-primary-fill) 25%, var(--fc-ground-paper));
+  --sl-color-accent: var(--fc-primary-mark); --sl-color-accent-high: var(--fc-text-on-paper);
+  --sl-color-text-accent: var(--fc-text-on-paper); --sl-color-text-invert: var(--fc-ground-paper);
+  --sl-color-bg: var(--fc-ground-paper); --sl-color-bg-nav: var(--fc-ground-paper); --sl-color-bg-sidebar: var(--fc-ground-paper);
+  --page-grain: var(--fc-grain-paper);
 }
+body, .sidebar-pane { background-image: var(--page-grain); }
+.page > .header { background: var(--fc-grain-black) var(--fc-ground-black); color: var(--fc-text-on-black); color-scheme: dark; }
+.site-title { color: var(--fc-text-on-black); }
+site-search dialog::backdrop { background-color: color-mix(in srgb, var(--fc-ground-black) 66%, transparent); }
+#starlight__search input:focus-visible { outline: 2px solid var(--fc-primary-fill); }
+/* The selected section is always an orange fill with black text. */
+.sidebar-content [aria-current="page"], .sidebar-content [aria-current="page"]:is(:hover, :focus) { background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); }
+.sl-markdown-content a:not(:where(.not-content *)) { color: var(--sl-color-white); text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
+.sl-markdown-content a:not(:where(.not-content *)):hover { text-decoration-thickness: 0.24em; }
+starlight-toc a[aria-current="true"] { color: var(--sl-color-white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-decoration-thickness: 0.16em; text-underline-offset: 0.3em; }
 /* Display voice shared with Budi: same file, weights and tracking as @budi/design-system. */
 h1, h2, h3, .site-title { font-family: var(--fc-font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 h1, .site-title { font-weight: 800; letter-spacing: -0.03em; }
 .diagram { margin: 2rem 0; }
-.diagram video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #110b1a; }
+.diagram video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--fc-ground-black); border-radius: var(--fc-radius-block); }
 .diagram figcaption { margin-top: 0.75rem; font-size: 0.875em; color: var(--sl-color-gray-3); }
 .diagram figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.diagram button { flex: none; min-width: 5.5rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--sl-color-gray-3); background: transparent; color: var(--sl-color-white); font: 600 var(--sl-text-sm) var(--sl-font); cursor: pointer; }
+.diagram button { flex: none; min-width: 5.5rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--sl-color-gray-3); border-radius: var(--fc-radius-control); background: transparent; color: var(--sl-color-white); font: 600 var(--sl-text-sm) var(--sl-font); cursor: pointer; }
 .diagram button:hover { border-color: var(--sl-color-accent); }
 .diagram button:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 3px; }
 /* Reading size. Only the article follows it; the left sidebar moves by 1px. The header,
@@ -40,9 +72,18 @@ h1, .site-title { font-weight: 800; letter-spacing: -0.03em; }
 .text-size label + label { border-inline-start: 1px solid var(--sl-color-gray-4); }
 .text-size input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .text-size span { display: flex; align-items: center; min-height: 2.25rem; padding: 0 0.625rem; font: 500 0.8125rem var(--sl-font); color: var(--sl-color-gray-2); }
-.text-size input:checked + span { background: var(--sl-color-accent); color: #fffbf5; }
+.text-size input:checked + span { background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); }
 .text-size input:focus-visible + span { outline: 3px solid var(--sl-color-accent-high); outline-offset: 2px; }
 .text-size-side { display: none; padding: 1rem var(--sl-sidebar-pad-x) 0; }
 .text-size-top { margin-top: 1rem; }
 .text-size-top span { min-height: 2.75rem; padding: 0 1rem; }
 @media (min-width: 72rem) { .text-size-side { display: block; } .text-size-top { display: none; } }
+/* Corners: a block (code, dialog, diagram) 16px, a control 8px, a small inline label 4px. */
+.sidebar-content a, site-search button[data-open-modal] { border-radius: var(--fc-radius-control); }
+.text-size div { border-radius: var(--fc-radius-control); }
+.text-size label:first-child span { border-start-start-radius: calc(var(--fc-radius-control) - 1px); border-end-start-radius: calc(var(--fc-radius-control) - 1px); }
+.text-size label:last-child span { border-start-end-radius: calc(var(--fc-radius-control) - 1px); border-end-end-radius: calc(var(--fc-radius-control) - 1px); }
+.sl-markdown-content :not(pre) > code, site-search kbd { border-radius: var(--fc-radius-label); }
+.expressive-code .frame { --ec-brdRad: var(--fc-radius-block); }
+.expressive-code .frame .copy button, .expressive-code .frame .copy button div { border-radius: var(--fc-radius-control); }
+@media (min-width: 50rem) { site-search dialog { border-radius: var(--fc-radius-block); } }
