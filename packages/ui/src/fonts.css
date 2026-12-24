@@ -1,0 +1,4 @@
+/* Self-hosted. The app's bundler copies the files, so no request goes to a third party. */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/petrona";

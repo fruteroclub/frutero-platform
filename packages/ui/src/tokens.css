@@ -1,0 +1,67 @@
+/* Generated from tokens.json by "pnpm --filter @frutero/ui tokens". Do not edit. */
+:root {
+  --fc-ground-black: #07090A;
+  --fc-ground-graphite: #1C1C1C;
+  --fc-ground-paper: #F2F1ED;
+  --fc-text-on-paper: #07090A;
+  --fc-text-on-paper-soft: #55534E;
+  --fc-text-on-black: #F2F1ED;
+  --fc-text-on-black-soft: #DDDCD7;
+  --fc-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --fc-font-reading: "Petrona Variable", Georgia, serif;
+  --fc-font-interface: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --fc-size-cover: clamp(2.5rem, 6vw, 4.75rem);
+  --fc-size-title: clamp(2rem, 4.4vw, 3.5rem);
+  --fc-size-section: clamp(1.6rem, 2.8vw, 2.25rem);
+  --fc-size-story: 1.375rem;
+  --fc-size-reading: 1.1875rem;
+  --fc-size-body: 1.0625rem;
+  --fc-size-detail: 0.9375rem;
+  --fc-space-1: 0.25rem;
+  --fc-space-2: 0.5rem;
+  --fc-space-3: 0.75rem;
+  --fc-space-4: 1rem;
+  --fc-space-6: 1.5rem;
+  --fc-space-8: 2rem;
+  --fc-space-12: 3rem;
+  --fc-space-16: 4rem;
+  --fc-space-24: 6rem;
+  --fc-radius-control: 0.5rem;
+  --fc-radius-block: 1rem;
+  --fc-radius-pill: 999px;
+  --fc-orange-fill: #FF7A1F;
+  --fc-orange-on-fill: #07090A;
+  --fc-orange-mark: #E85D04;
+  --fc-magenta-fill: #EB0AAB;
+  --fc-magenta-on-fill: #07090A;
+  --fc-magenta-mark: #C4088F;
+  --fc-yellow-fill: #FFC300;
+  --fc-yellow-on-fill: #07090A;
+  --fc-yellow-mark: #FFC300;
+  --fc-green-fill: #2FC777;
+  --fc-green-on-fill: #07090A;
+  --fc-green-mark: #19A662;
+  --fc-violet-fill: #6320EE;
+  --fc-violet-on-fill: #FFFFFF;
+  --fc-violet-mark: #6320EE;
+  --fc-red-fill: #F44242;
+  --fc-red-on-fill: #07090A;
+  --fc-red-mark: #E83838;
+  --fc-primary-fill: var(--fc-orange-fill);
+  --fc-primary-on-fill: var(--fc-orange-on-fill);
+  --fc-primary-mark: var(--fc-orange-mark);
+  --fc-alert-fill: var(--fc-red-fill);
+  --fc-alert-on-fill: var(--fc-red-on-fill);
+  --fc-alert-mark: var(--fc-red-mark);
+  --fc-offer-fill: var(--fc-green-fill);
+  --fc-offer-on-fill: var(--fc-green-on-fill);
+  --fc-offer-mark: var(--fc-green-mark);
+  --fc-need-fill: var(--fc-yellow-fill);
+  --fc-need-on-fill: var(--fc-yellow-on-fill);
+  --fc-need-mark: var(--fc-yellow-mark);
+}
+[data-topic="club"] { --fc-topic-fill: var(--fc-orange-fill); --fc-topic-on-fill: var(--fc-orange-on-fill); --fc-topic-mark: var(--fc-orange-mark); }
+[data-topic="tools"] { --fc-topic-fill: var(--fc-magenta-fill); --fc-topic-on-fill: var(--fc-magenta-on-fill); --fc-topic-mark: var(--fc-magenta-mark); }
+[data-topic="money"] { --fc-topic-fill: var(--fc-green-fill); --fc-topic-on-fill: var(--fc-green-on-fill); --fc-topic-mark: var(--fc-green-mark); }
+[data-topic="calls"] { --fc-topic-fill: var(--fc-yellow-fill); --fc-topic-on-fill: var(--fc-yellow-on-fill); --fc-topic-mark: var(--fc-yellow-mark); }
+[data-topic="members"] { --fc-topic-fill: var(--fc-violet-fill); --fc-topic-on-fill: var(--fc-violet-on-fill); --fc-topic-mark: var(--fc-violet-mark); }

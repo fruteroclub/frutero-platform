@@ -1,0 +1,38 @@
+{
+  "name": "@frutero/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Frutero design system: tokens first, then components.",
+  "exports": {
+    "./tokens.json": "./src/tokens.json",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/fonts.css",
+    "./surfaces.css": "./src/surfaces.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "test": "vitest run"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/petrona": "^5.3.1"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

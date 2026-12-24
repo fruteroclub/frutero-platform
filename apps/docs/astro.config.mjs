@@ -32,7 +32,7 @@ export default defineConfig({
       defaultLocale: "root",
       locales: { root: { label: "Español", lang: "es" }, en: { label: "English", lang: "en" } },
       description: "Qué construye Frutero Club, por qué y cómo se conectan las partes.",
-      customCss: ["./src/styles/frutero.css"],
+      customCss: ["@frutero/ui/fonts.css", "@frutero/ui/tokens.css", "@frutero/ui/surfaces.css", "./src/styles/frutero.css"],
       components: {
         PageSidebar: "./src/components/PageSidebar.astro",
         PageTitle: "./src/components/PageTitle.astro",
@@ -54,6 +54,11 @@ export default defineConfig({
           label: "Cómo construimos",
           translations: { en: "How we build" },
           items: ["como-construimos/contratos"],
+        },
+        {
+          label: "Componentes",
+          translations: { en: "Components" },
+          items: ["componentes/tokens"],
         },
         "glosario",
       ],
