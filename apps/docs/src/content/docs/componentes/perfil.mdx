@@ -1,0 +1,34 @@
+---
+title: Perfil y revisión
+description: El encabezado del perfil de un builder y el aviso de revisión.
+---
+import { BuilderHeader, Button, ReviewNotice } from "@frutero/ui";
+import Demo from "../../../components/Demo.astro";
+
+Mira el encabezado en una [página completa](/ejemplos/builder/).
+
+## Encabezado del perfil
+
+<Demo stack on={["paper", "black"]}>
+  <BuilderHeader name="Nombre Apellido" handle="usuario" country="México" memberLabel="Miembro" bio="Una biografía corta: qué construye, desde dónde y para quién." links={[{ label: "Sitio", href: "#sitio" }, { label: "GitHub", href: "#github" }]} calendar={{ label: "Agenda una llamada", href: "#agenda" }} offers={{ label: "Puedo ayudar con", items: ["Diseño de producto", "Entrevistas con usuarios", "Astro"] }} needs={{ label: "Busco ayuda con", items: ["Ventas", "Contabilidad"] }} />
+</Demo>
+
+- **Las dos listas son el centro de la página.** Aquí van completas. La tarjeta muestra solo algunas.
+- **El calendario es el botón principal.** Sin calendario no hay botón.
+- **Lo que falta no se muestra:**
+
+<Demo stack on={["paper"]}>
+  <BuilderHeader name="Nombre Apellido" handle="usuario" offers={{ label: "Puedo ayudar con", items: ["Diseño de producto"] }} />
+</Demo>
+
+## Aviso de revisión
+
+<Demo stack on={["paper", "black"]}>
+  <ReviewNotice state="pending" label="En revisión" title="Un editor revisa tu perfil. Te avisamos cuando termine." />
+  <ReviewNotice state="approved" label="Aprobado" title="Tu perfil ya es público." />
+  <ReviewNotice state="rejected" label="Rechazado" title="Corrige tu proyecto y envíalo otra vez." reason={{ label: "Motivo", text: "El enlace del proyecto no abre. Revisa la dirección." }}><Button slot="action" href="#editar">Corregir proyecto</Button></ReviewNotice>
+  <ReviewNotice state="unpublished" label="Despublicado" title="Tu proyecto ya no es público." reason={{ label: "Motivo", text: "El sitio dejó de funcionar." }} />
+</Demo>
+
+- **Un rechazo siempre lleva su motivo**, con las palabras del editor.
+- **Cada estado tiene palabra e icono.** El color solo ayuda.

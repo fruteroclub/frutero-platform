@@ -7,7 +7,8 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "ci": "pnpm install --frozen-lockfile && pnpm run build && pnpm run typecheck && pnpm run test && pnpm --filter @frutero/docs lint:ste",
+    "boundaries": "node scripts/check-boundaries.mjs",
+    "ci": "pnpm install --frozen-lockfile && pnpm run boundaries && pnpm run build && pnpm run typecheck && pnpm run test && pnpm --filter @frutero/docs lint:ste",
     "ci:local": "bash scripts/ci-local.sh",
     "deploy:docs": "pnpm --filter @frutero/docs run deploy"
   },

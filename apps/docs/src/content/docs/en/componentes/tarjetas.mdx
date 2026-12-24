@@ -10,19 +10,20 @@ You recognize a project by its color and its name. You recognize a builder by th
 ## Project card
 
 <Demo cards on={["paper"]}>
-  <ProjectCard projectId="p1" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
+  <ProjectCard projectId="p1" image="/ejemplos/proyecto.svg" logo="/ejemplos/logo.svg" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
   <ProjectCard projectId="p2" name="A project with a name that is much longer than usual" tagline="The name goes to the next line and the card grows. Nothing is cut." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico" }} />
   <ProjectCard projectId="p3" name="No builder page" tagline="The name of the builder is not a link." href="#p" builder={{ name: "Name Surname" }} />
-  <ProjectCard projectId="p4" name="Project with a builder photo" tagline="The photo is optional. Without it, the card shows the initials." href="#p" builder={{ name: "Name Surname", href: "#builder", photo: "/favicon.svg", country: "Mexico", memberLabel: "Member" }} />
-  <ProjectCard projectId="p5" name="Alone" tagline="Without a builder, for the page of that builder." href="#p" />
+  <ProjectCard projectId="p4" image="/ejemplos/proyecto.svg" name="Project with a builder photo" tagline="The photo is optional. Without it, the card shows the initials." href="#p" builder={{ name: "Name Surname", href: "#builder", photo: "/favicon.svg", country: "Mexico", memberLabel: "Member" }} />
+  <ProjectCard projectId="p5" logo="/ejemplos/logo.svg" name="Alone" tagline="Without a builder, for the page of that builder." href="#p" />
 </Demo>
 
 - **The color comes from the project identifier.** No person selects it, and it never changes. It can be one of five colors, but not red.
+- **Each project has an image and a logo.** Without an image, the card is a block of color. Without a logo, it shows the initials.
 - **All the card opens the project.** The name of the builder opens the builder page.
 - **The name grows with the card.** Thus an almost empty directory does not look empty:
 
 <Demo cards on={["black"]}>
-  <ProjectCard projectId="p1" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
+  <ProjectCard projectId="p1" image="/ejemplos/proyecto.svg" logo="/ejemplos/logo.svg" name="Short name" tagline="One line that tells what it does and for whom." href="#p" builder={{ name: "Name Surname", href: "#builder", country: "Mexico", memberLabel: "Member" }} />
 </Demo>
 
 ## Builder card
@@ -44,6 +45,8 @@ You recognize a project by its color and its name. You recognize a builder by th
   name={project.name}
   tagline={project.tagline}
   href={`/proyectos/${project.slug}`}
+  image={project.image}
+  logo={project.logo}
   builder={{ name, href, photo, country, memberLabel }}
 />
 ```

@@ -3,7 +3,7 @@ import { Avatar } from "./avatar";
 import { cx } from "./cx";
 import { MemberBadge } from "./member-badge";
 
-type HelpList = { label: string; items: string[] };
+export type HelpList = { label: string; items: string[] };
 
 export type BuilderCardProps = Omit<HTMLAttributes<HTMLElement>, "children"> & {
   name: string;

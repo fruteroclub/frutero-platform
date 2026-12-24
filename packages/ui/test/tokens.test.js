@@ -62,3 +62,9 @@ it("every custom property that components.css reads exists", () => {
 it("a Project can get every colour except the alert one", () => {
   expect([...projectColors].sort()).toEqual(Object.keys(tokens.color).filter((c) => c !== tokens.role.alert).sort());
 });
+
+it("every topic a component accepts has its colours in the tokens", async () => {
+  const { topics } = await import("../src/index");
+  const css = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
+  expect([...css.matchAll(/data-topic="(\w+)"/g)].map((m) => m[1])).toEqual([...topics]);
+});
