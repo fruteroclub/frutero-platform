@@ -1,0 +1,34 @@
+---
+title: Profile and review
+description: The header of a builder profile and the review notice.
+---
+import { BuilderHeader, Button, ReviewNotice } from "@frutero/ui";
+import Demo from "../../../../components/Demo.astro";
+
+See the header in a [full page](/ejemplos/builder/).
+
+## Profile header
+
+<Demo stack on={["paper", "black"]}>
+  <BuilderHeader name="Name Surname" handle="usuario" country="Mexico" memberLabel="Member" bio="A short biography: what they build, where, and for whom." links={[{ label: "Site", href: "#sitio" }, { label: "GitHub", href: "#github" }]} calendar={{ label: "Book a call", href: "#agenda" }} offers={{ label: "I can help with", items: ["Product design", "User interviews", "Astro"] }} needs={{ label: "I need help with", items: ["Sales", "Accounting"] }} />
+</Demo>
+
+- **The two lists are the center of the page.** Here they are complete. The card shows only some items.
+- **The calendar is the primary button.** Without a calendar, there is no button.
+- **The header does not show missing data:**
+
+<Demo stack on={["paper"]}>
+  <BuilderHeader name="Name Surname" handle="usuario" offers={{ label: "I can help with", items: ["Product design"] }} />
+</Demo>
+
+## Review notice
+
+<Demo stack on={["paper", "black"]}>
+  <ReviewNotice state="pending" label="In review" title="An editor examines your profile. We will tell you the result." />
+  <ReviewNotice state="approved" label="Approved" title="Your profile is public." />
+  <ReviewNotice state="rejected" label="Rejected" title="Correct your project and send it again." reason={{ label: "Reason", text: "The project link does not open. Make sure that the address is correct." }}><Button slot="action" href="#editar">Correct the project</Button></ReviewNotice>
+  <ReviewNotice state="unpublished" label="Unpublished" title="Your project is not public now." reason={{ label: "Reason", text: "The site stopped." }} />
+</Demo>
+
+- **A rejection always has its reason**, in the words of the editor.
+- **Each state has a word and an icon.** The color only helps.

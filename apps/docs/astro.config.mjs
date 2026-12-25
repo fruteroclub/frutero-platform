@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
@@ -25,6 +26,7 @@ export default defineConfig({
   vite: { server: { strictPort: true } },
   integrations: [
     spanishFootnotes,
+    react(),
     starlight({
       title: { es: "Docs Frutero Club", en: "Frutero Club docs" },
       // Spanish is the default, at the root. English is second, under /en/. Both use the same
@@ -32,7 +34,7 @@ export default defineConfig({
       defaultLocale: "root",
       locales: { root: { label: "Español", lang: "es" }, en: { label: "English", lang: "en" } },
       description: "Qué construye Frutero Club, por qué y cómo se conectan las partes.",
-      customCss: ["./src/styles/frutero.css"],
+      customCss: ["@frutero/ui/fonts.css", "@frutero/ui/tokens.css", "@frutero/ui/surfaces.css", "@frutero/ui/components.css", "./src/styles/frutero.css"],
       components: {
         PageSidebar: "./src/components/PageSidebar.astro",
         PageTitle: "./src/components/PageTitle.astro",
@@ -54,6 +56,11 @@ export default defineConfig({
           label: "Cómo construimos",
           translations: { en: "How we build" },
           items: ["como-construimos/contratos"],
+        },
+        {
+          label: "Componentes",
+          translations: { en: "Components" },
+          items: ["componentes/tokens", "componentes/basicos", "componentes/tarjetas", "componentes/notas", "componentes/perfil", "componentes/sitio"],
         },
         "glosario",
       ],

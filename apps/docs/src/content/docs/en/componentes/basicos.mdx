@@ -1,0 +1,96 @@
+---
+title: Basic parts
+description: Buttons, links, text, fields and badges of Frutero Club, on each ground.
+---
+import { Button, MemberBadge, ReviewStatus, Text, TextField, TextLink } from "@frutero/ui";
+import Demo from "../../../../components/Demo.astro";
+
+These are the smallest parts of the design. Cards and pages use them. Each part reads the ground below it and uses the correct colors.
+
+## Button
+
+<Demo on={["paper", "black"]}>
+  <Button href="#button">Read the issue</Button>
+  <Button href="#button" kind="secondary">Open the directory</Button>
+  <Button href="#button" kind="quiet">Not now</Button>
+  <Button disabled>Sending</Button>
+</Demo>
+
+- **Use one orange button in each view.** It is the main action. The other buttons have an outline or only text.
+- **On a color block, the main button is black.** Thus it is clear on all five topics.
+
+<Demo on={["club", "tools", "money", "calls", "members"]}>
+  <Button href="#button">Read the article</Button>
+  <Button href="#button" kind="secondary">More articles</Button>
+</Demo>
+
+With `href`, it is a link, because it goes to a different place. Without `href`, it is a button, because it does something here.
+
+## Link
+
+<Demo on={["paper", "black", "money"]}>
+  <Text look="reading" data-topic="money">Read the <TextLink href="#link">full call</TextLink> before you apply.</Text>
+</Demo>
+
+A link has a thin line in the same color as the text. When the pointer is on the link, it becomes a block in the color of the topic. Use this link only in a paragraph. Headlines, cards and the menu do not have a line.
+
+## Text
+
+<Demo on={["paper"]} stack>
+  <Text look="cover" as="p">Cover</Text>
+  <Text look="title" as="p">Title of an article</Text>
+  <Text look="section" as="p">Section in the article</Text>
+  <Text look="story" as="p">Headline in a list of articles</Text>
+  <Text look="reading">Reading. Articles and summaries use this font, in one column that does not become too wide.</Text>
+  <Text look="body">Interface. Forms, cards and messages.</Text>
+  <Text look="detail">Detail. Dates, country and small data.</Text>
+</Demo>
+
+The look and the level of a heading are different things. `look` sets the look, and `as` sets the level.
+
+## Text field
+
+<Demo on={["paper"]} stack>
+  <TextField id="p-name" label="Project name" />
+  <TextField id="p-line" label="Description" hint="One line only. Tell what it does, not how good it is." defaultValue="Finds scholarships to study robotics" />
+  <TextField id="p-link" label="Link" error="The start of the address is missing. Write https:// before the name." defaultValue="myproject.mx" />
+</Demo>
+
+<Demo on={["black"]} stack>
+  <TextField id="n-email" label="Email" hint="It is private. No other person sees it." type="email" />
+  <TextField id="n-link" label="Link" error="The start of the address is missing. Write https:// before the name." defaultValue="myproject.mx" />
+</Demo>
+
+When a field is active, its border becomes orange and thicker. The error tells what is wrong and how to correct it. It has an icon, not only the red color.
+
+## Member badge
+
+<Demo on={["paper", "black", "members"]}>
+  <MemberBadge label="Member" />
+</Demo>
+
+It uses the color of the Members topic. On a color block, it is black.
+
+## Review status
+
+<Demo on={["paper", "black"]}>
+  <ReviewStatus state="pending" label="In review" />
+  <ReviewStatus state="approved" label="Approved" />
+  <ReviewStatus state="rejected" label="Rejected" />
+  <ReviewStatus state="unpublished" label="Unpublished" />
+</Demo>
+
+Each status has its own word and its own icon. The color only helps.
+
+## How to use them
+
+```tsx
+import "@frutero/ui/components.css";
+import { Button } from "@frutero/ui";
+
+<section className="fc-paper">
+  <Button href="/registro">Register as a Builder</Button>
+</section>
+```
+
+Put each section on a ground: `fc-paper`, `fc-black`, or `fc-fill` with its `data-topic`. The parts do the rest. The app always supplies the text.

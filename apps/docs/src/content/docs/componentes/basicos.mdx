@@ -1,0 +1,96 @@
+---
+title: Piezas básicas
+description: Botones, enlaces, textos, campos e insignias de Frutero Club, sobre cada fondo.
+---
+import { Button, MemberBadge, ReviewStatus, Text, TextField, TextLink } from "@frutero/ui";
+import Demo from "../../../components/Demo.astro";
+
+Estas son las piezas más pequeñas del diseño. Las tarjetas y las páginas se arman con ellas. Cada pieza lee el fondo donde está y toma los colores que le tocan.
+
+## Botón
+
+<Demo on={["paper", "black"]}>
+  <Button href="#boton">Leer la edición</Button>
+  <Button href="#boton" kind="secondary">Ver el directorio</Button>
+  <Button href="#boton" kind="quiet">Ahora no</Button>
+  <Button disabled>Enviando</Button>
+</Demo>
+
+- **Uno naranja por pantalla.** Es la acción principal. Las demás llevan contorno o solo texto.
+- **Sobre un bloque de color, el botón principal es negro.** Así se ve igual de bien en los cinco temas.
+
+<Demo on={["club", "tools", "money", "calls", "members"]}>
+  <Button href="#boton">Leer la nota</Button>
+  <Button href="#boton" kind="secondary">Más notas</Button>
+</Demo>
+
+Con `href` es un enlace, porque lleva a otro lugar. Sin `href` es un botón, porque hace algo aquí.
+
+## Enlace
+
+<Demo on={["paper", "black", "money"]}>
+  <Text look="reading" data-topic="money">Lee la <TextLink href="#enlace">convocatoria completa</TextLink> antes de aplicar.</Text>
+</Demo>
+
+Una línea delgada, del mismo color que el texto. Al pasar el cursor, el enlace toma el color del tema como bloque. Es solo para enlaces dentro de un párrafo: los titulares, las tarjetas y el menú no llevan línea.
+
+## Textos
+
+<Demo on={["paper"]} stack>
+  <Text look="cover" as="p">Portada</Text>
+  <Text look="title" as="p">Título de una nota</Text>
+  <Text look="section" as="p">Sección dentro de la nota</Text>
+  <Text look="story" as="p">Titular en una lista de notas</Text>
+  <Text look="reading">Lectura. Las notas y los resúmenes usan esta letra, en una sola columna que no se hace demasiado ancha.</Text>
+  <Text look="body">Interfaz. Formularios, tarjetas y mensajes.</Text>
+  <Text look="detail">Detalle. Fechas, país y datos pequeños.</Text>
+</Demo>
+
+El aspecto y el nivel del título son cosas distintas. `look` decide cómo se ve y `as` decide el nivel.
+
+## Campo de texto
+
+<Demo on={["paper"]} stack>
+  <TextField id="p-nombre" label="Nombre del proyecto" />
+  <TextField id="p-linea" label="Descripción" hint="Una sola línea. Di qué hace, no qué tan bueno es." defaultValue="Encuentra becas para estudiar robótica" />
+  <TextField id="p-enlace" label="Enlace" error="Falta el inicio de la dirección. Escribe https:// antes del nombre." defaultValue="miproyecto.mx" />
+</Demo>
+
+<Demo on={["black"]} stack>
+  <TextField id="n-correo" label="Correo" hint="Es privado. Nadie más lo ve." type="email" />
+  <TextField id="n-enlace" label="Enlace" error="Falta el inicio de la dirección. Escribe https:// antes del nombre." defaultValue="miproyecto.mx" />
+</Demo>
+
+Al entrar a un campo, su borde se vuelve naranja y más grueso. El error dice qué pasó y cómo arreglarlo, con un icono además del rojo.
+
+## Insignia de Miembro
+
+<Demo on={["paper", "black", "members"]}>
+  <MemberBadge label="Miembro" />
+</Demo>
+
+Toma el color del tema Miembros. Sobre un bloque de color es negra.
+
+## Estado de revisión
+
+<Demo on={["paper", "black"]}>
+  <ReviewStatus state="pending" label="En revisión" />
+  <ReviewStatus state="approved" label="Aprobado" />
+  <ReviewStatus state="rejected" label="Rechazado" />
+  <ReviewStatus state="unpublished" label="Fuera de publicación" />
+</Demo>
+
+Cada estado tiene su palabra y su icono. El color solo ayuda.
+
+## Cómo se usan
+
+```tsx
+import "@frutero/ui/components.css";
+import { Button } from "@frutero/ui";
+
+<section className="fc-paper">
+  <Button href="/registro">Regístrate como Builder</Button>
+</section>
+```
+
+Pon cada sección en un fondo: `fc-paper`, `fc-black` o `fc-fill` con su `data-topic`. Las piezas hacen el resto. Los textos siempre los pone la aplicación.

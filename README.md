@@ -9,10 +9,10 @@ Documentation (Spanish first, English under `/en/`): https://docs.fruteroclub.co
 | Path | What it is | Status |
 |---|---|---|
 | `apps/docs` | The docs site (Astro Starlight on Cloudflare) | Live |
-| `apps/club` | The Frutero Club magazine at fruteroclub.com | Planned |
+| `apps/club-web` | The Frutero Club magazine at fruteroclub.com | Planned |
 | `services/api` | The shared platform API (Hono, Drizzle, Postgres) | Planned |
 | `packages/contracts` | Zod schemas: one source for API validation, client types and the OpenAPI reference | Planned |
-| `packages/ui` | The design system (tokens, atoms, molecules, organisms) | Planned |
+| `packages/ui` | The design system (tokens, atoms, molecules, organisms) | v0.1 |
 
 ## Run it
 
@@ -23,6 +23,7 @@ pnpm install
 pnpm run docs        # docs site at http://127.0.0.1:4431
 pnpm run build
 pnpm run typecheck
+pnpm run boundaries  # which package may import which (ADR 0003)
 pnpm --filter @frutero/docs lint:ste
 pnpm --filter @frutero/docs diagrams   # re-render the Manim diagrams
 ```
