@@ -1,0 +1,71 @@
+---
+title: La revista
+description: Qué publica la revista, quién la escribe, quién aparece en ella y qué pantallas tiene.
+---
+import { Steps } from "@astrojs/starlight/components";
+
+La revista vive en `fruteroclub.com`. Publica ediciones y muestra el Directorio de Builders. Todo es público. Una cuenta sirve para registrarse como builder, enviar proyectos y, si eres miembro, escribir notas.
+
+## Las ediciones
+
+| Edición | Cuándo | Qué trae | Quién la escribe |
+|---|---|---|---|
+| **Edición diaria** | De lunes a viernes | Noticias prácticas para builders en Latinoamérica: IA, agentes y herramientas cripto que pueden usar esta semana, y lo que publican los miembros | Un agente prepara un borrador. Un editor lo aprueba antes de publicarlo. |
+| **Edición de Miembros** | Cada semana | Entrevistas a miembros y lo que publicaron esa semana | Los editores escriben las entrevistas. Un agente prepara "lo que publicaron los miembros" y un editor lo aprueba. Los miembros pueden proponer notas. |
+
+Las dos son públicas. Si un editor no aprueba una edición diaria, ese día no hay edición. La calidad va antes que el ritmo.
+
+Una nota que preparó un agente no tiene autor. La firma la **Redacción Frutero Club** y guarda qué editor la aprobó. Cada firma de la Redacción enlaza a la página **Acerca de**, que explica cómo encontramos las noticias. Una nota que escribió una persona lleva su nombre.
+
+## Personas, builders y miembros
+
+<Steps>
+
+1. **Persona.** Cualquiera puede crear una cuenta.
+2. **Builder.** Una persona se registra como builder con su perfil. Un editor lo aprueba. No necesita un proyecto para aparecer en el directorio.
+3. **Miembro.** Un editor da la membresía a un builder. Solo un builder puede ser miembro.
+
+</Steps>
+
+La revisión es una puerta de entrada, no una moderación de contenido:
+
+- Un editor revisa el perfil y el primer proyecto juntos. Un proyecto nunca es público antes que el perfil de su builder.
+- Si un editor rechaza un perfil o un proyecto, el builder ve el motivo, lo corrige y lo envía otra vez.
+- Después de la aprobación, el builder cambia su perfil y sus proyectos cuando quiera, sin otra revisión.
+- Un editor puede despublicar un perfil o un proyecto con un motivo. El builder lo corrige y pide otra revisión. Si un editor despublica un perfil, sus proyectos también dejan de ser públicos.
+
+### El perfil de builder
+
+- Nombre, un usuario único (`/builders/<usuario>`), foto, una biografía corta y país.
+- Los enlaces que el builder elige.
+- Dos listas: "puedo ayudar con" y "busco ayuda con".
+- Si quiere, un enlace a su calendario para mentorías o conexiones.
+
+Nunca muestra un correo.
+
+Las dos listas responden a lo que necesita un miembro: encontrar a quien le pueda ayudar.
+
+### Lo que da la membresía
+
+- La insignia de miembro en su perfil y en sus proyectos.
+- La posibilidad de aparecer en la Edición de Miembros.
+- El derecho a proponer y firmar notas.
+
+## Pantallas
+
+| Para | Pantalla | Dirección |
+|---|---|---|
+| Todos | Inicio, con la edición más reciente | `/` |
+| Todos | Edición | `/edicion/<fecha>` |
+| Todos | Nota | `/edicion/<fecha>/<nota>` |
+| Todos | Archivo | `/ediciones` |
+| Todos | Directorio, con builders y proyectos | `/directorio` |
+| Todos | Perfil de builder | `/builders/<usuario>` |
+| Todos | Proyecto | `/proyectos/<proyecto>` |
+| Todos | Acerca de, Privacidad, Entrar | `/acerca`, `/privacidad`, `/entrar` |
+| Personas con cuenta | Panel: mi perfil, mis proyectos y mi membresía | `/panel` |
+| Editores | Revisión, Ediciones y Miembros | `/editor/...` |
+
+## Idioma
+
+La revista está en español y sus direcciones también. Desde el inicio está preparada para otros idiomas: podemos agregar notas en inglés después sin cambiar las direcciones en español.

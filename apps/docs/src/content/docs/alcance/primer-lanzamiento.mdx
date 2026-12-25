@@ -3,26 +3,30 @@ title: Primer lanzamiento
 description: Qué publicamos primero, cómo sabemos que está listo y qué sigue después.
 ---
 
-Meta: **lunes 21 de diciembre de 2026**, en `fruteroclub.com`.
+Lanzamos en `fruteroclub.com` cuando la lista "Está listo cuando" está completa. No hay una fecha fija: la calidad va antes que la fecha.
 
 ## Qué incluye
 
-1. **La primera edición.** La nota principal es "Se buscan builders". Invita a los miembros a registrar sus proyectos. Después vienen noticias para builders.
-2. **Ediciones con fecha y un archivo.** Cada edición tiene su propia dirección permanente.
-3. **El Directorio de Builders.** Una persona envía su proyecto con un formulario. Un editor lo revisa. Después se hace público.
-4. **Inicio de sesión.** Cualquier persona puede crear una cuenta. Un editor debe iniciar sesión para revisar proyectos.
+1. **La primera edición.** La nota principal es "Se buscan builders". Invita a registrarse como builder y enviar proyectos. Después vienen noticias para builders.
+2. **Ediciones con fecha, notas y un archivo.** Cada edición y cada nota tienen su propia dirección permanente.
+3. **El Directorio de Builders**, con perfiles de builder y proyectos.
+4. **El registro como builder y el envío de proyectos**, con un panel donde cada builder ve y cambia su perfil y sus proyectos.
+5. **La revisión.** Un editor aprueba o rechaza perfiles y proyectos, y da la membresía a un builder.
+6. **Las páginas Acerca de y Privacidad.**
 
 ## Qué no incluye
 
-- La Edición de Miembros semanal. Necesita el acceso para miembros y las primeras entrevistas.
-- La edición diaria automática.
+- Las ediciones diarias. Llegan justo después.
+- La Edición de Miembros semanal. Necesita las primeras entrevistas.
+- Los filtros del directorio por "puedo ayudar con". Esperan a que haya suficientes perfiles.
 - Los Workspaces, el Budi Agent y la reputación.
 - La página de $PULPA, el marketplace y las presentaciones del sitio viejo.
 
 ## Está listo cuando
 
 - [ ] Un lector puede abrir la primera edición en un teléfono, sin cuenta.
-- [ ] Un proyecto pasa del formulario a la revisión, y de ahí al directorio público.
+- [ ] Una persona se registra como builder y envía un proyecto. Un editor aprueba los dos y aparecen en el directorio.
+- [ ] Un proyecto nunca es público antes que el perfil de su builder.
 - [ ] La API rechaza una petición de revisión de alguien que no es editor.
 - [ ] Ninguna página pública ni respuesta de la API contiene un correo.
 - [ ] El aviso de privacidad es público y Mel lo aprobó.
@@ -32,16 +36,24 @@ Meta: **lunes 21 de diciembre de 2026**, en `fruteroclub.com`.
 
 | Paso | Qué | Qué necesita |
 |---|---|---|
-| 1 | Ediciones diarias | Aprobación de un editor y, después, una ejecución diaria confiable |
-| 2 | Edición de Miembros | Acceso para miembros y las primeras entrevistas |
+| 1 | Ediciones diarias | Un agente que prepara borradores y la aprobación de un editor cada día |
+| 2 | Edición de Miembros | Las primeras entrevistas a miembros |
 | 3 | Budi usa las cuentas compartidas | Un plan de migración y consentimiento |
 | 4 | Workspaces y el Budi Agent en el club | El paso 3 y el Workspace que una persona puede abrir |
 | 5 | Reputación | El paso 3 y decidir qué trabajo cuenta |
+
+## El sitio viejo
+
+Cuando lanzamos, y con la aprobación de Mel, `frutero.club` redirige a `fruteroclub.com`. Retiramos el marketplace y las presentaciones, y guardamos sus datos en un archivo privado. Si todavía hay personas con $PULPA, la revista tiene una página fija sobre $PULPA. Si no, también la retiramos.
+
+## Cómo sabemos que funciona
+
+Al 31 de marzo de 2027: 25 proyectos aprobados en el Directorio de Builders y 100 lectores por semana que abren al menos una edición.
 
 ## Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
-| Dos días es poco tiempo. | Si una parte se atrasa, publicamos primero la edición. El directorio sale después. |
-| Los miembros no envían proyectos. | Mel invita directamente a los primeros builders. El formulario es la segunda vía. |
+| Los builders no se registran. | Mel invita directamente a los primeros builders. El formulario es la segunda vía. |
+| Los editores no tienen tiempo para revisar. | Un editor revisa el perfil y el primer proyecto juntos, en un solo paso. |
 | Copiamos el código de Budi y también sus supuestos. | Copiamos solo el inicio de sesión y la configuración del proyecto. Escribimos de nuevo el modelo de datos. |

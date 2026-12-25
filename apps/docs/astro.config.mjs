@@ -50,7 +50,7 @@ export default defineConfig({
         {
           label: "Alcance del proyecto",
           translations: { en: "Project scope" },
-          items: ["alcance/proposito", "alcance/plataforma-compartida", "alcance/sistema", "alcance/primer-lanzamiento"],
+          items: ["alcance/proposito", "alcance/revista", "alcance/plataforma-compartida", "alcance/sistema", "alcance/primer-lanzamiento"],
         },
         {
           label: "Cómo construimos",

@@ -3,26 +3,30 @@ title: First release
 description: What we publish first, how we know it is ready, and what comes after it.
 ---
 
-Target: **Monday, December 21, 2026**, at `fruteroclub.com`.
+We release at `fruteroclub.com` when all items in "Ready when" are complete. There is no fixed date: quality is more important than the date.
 
 ## In the release
 
-1. **The first issue.** The lead article is "Se buscan builders". It asks members to add their projects. News for builders comes after it.
-2. **Dated issues and an archive.** Each issue has its own permanent address.
-3. **The Builder Directory.** A person sends a project with a form. An editor reviews it. Then it is public.
-4. **Sign-in.** A person can make an account. An editor must sign in to review projects.
+1. **The first issue.** The lead article is "Se buscan builders". It asks persons to register as builders and send their projects. News for builders comes after it.
+2. **Dated issues, articles and an archive.** Each issue and each article has its own permanent address.
+3. **The Builder Directory**, with builder profiles and projects.
+4. **Builder registration and project submission**, with a panel where each builder sees and changes the profile and the projects.
+5. **Review.** An editor approves or rejects profiles and projects, and gives membership to a builder.
+6. **The About and Privacy pages.**
 
 ## Not in the release
 
-- The weekly Members Issue. It needs member access and the first interviews.
-- The automatic daily issue.
+- Daily issues. They come immediately after the release.
+- The weekly Members Issue. It needs the first interviews.
+- Directory filters by "I can help with". They wait until there are sufficient profiles.
 - Workspaces, the Budi Agent and reputation.
 - The old site's $PULPA page, marketplace and presentations.
 
 ## Ready when
 
 - [ ] A reader can open the first issue on a phone, without an account.
-- [ ] A project goes from the form, to review, to the public directory.
+- [ ] A person registers as a builder and sends a project. An editor approves the two, and they are in the directory.
+- [ ] A project is never public before the profile of its builder.
 - [ ] The API refuses a review request from a person who is not an editor.
 - [ ] No public page or API response contains an email address.
 - [ ] The privacy notice is public, and Mel approved it.
@@ -30,18 +34,26 @@ Target: **Monday, December 21, 2026**, at `fruteroclub.com`.
 
 ## After the release
 
-| Step | What | It needs |
+| Step | What | What it needs |
 |---|---|---|
-| 1 | Daily issues | Editor approval, then a reliable daily run |
-| 2 | Members Issue | Member access and the first interviews |
+| 1 | Daily issues | An agent that prepares drafts, and the approval of an editor each day |
+| 2 | Members Issue | The first interviews with members |
 | 3 | Budi uses the shared accounts | A migration plan and consent |
 | 4 | Workspaces and the Budi Agent in the club | Step 3, and the Workspace that a person can open |
-| 5 | Reputation | Step 3, and a decision on which work counts |
+| 5 | Reputation | Step 3, and a decision about which work counts |
+
+## The old site
+
+At the release, and after Mel approves it, `frutero.club` sends visitors to `fruteroclub.com`. We stop the marketplace and the presentations, and we keep their data in a private archive. If persons still hold $PULPA, the magazine has one fixed page about $PULPA. If not, we also stop it.
+
+## How we know it works
+
+On March 31, 2027: 25 approved projects are in the Builder Directory, and 100 readers each week open one or more issues.
 
 ## Risks
 
 | Risk | What we do |
 |---|---|
-| Two days is a short time. | If one part is late, we publish the issue first. The directory follows. |
-| Members do not send projects. | Mel invites the first builders directly. The form is the second way in. |
-| We copy Budi's code and its assumptions. | We copy only the sign-in and the project setup. We write the data model again. |
+| Builders do not register. | Mel invites the first builders directly. The form is the second path. |
+| Editors do not have time to review. | An editor reviews the profile and the first project together, in one step. |
+| We copy Budi's code and also its assumptions. | We copy only sign-in and the project setup. We write the data model again. |
