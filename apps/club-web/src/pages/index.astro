@@ -1,0 +1,12 @@
+---
+import { messages } from "../i18n";
+import Document from "../layouts/Document.astro";
+import { getIssues } from "../lib/issues";
+import { paths } from "../lib/paths";
+import { IssueScreen } from "../screens/IssueScreen";
+
+const locale = Astro.currentLocale ?? "es";
+const [issue] = await getIssues();
+if (!issue) throw new Error("Inicio needs one Issue.");
+---
+<Document path={paths.home}><IssueScreen t={messages(locale)} locale={locale} issue={issue} open="home" /></Document>

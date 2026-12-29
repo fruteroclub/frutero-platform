@@ -1,0 +1,15 @@
+---
+import { messages } from "../../../i18n";
+import Document from "../../../layouts/Document.astro";
+import { dateLabel } from "../../../lib/issue";
+import { getIssues } from "../../../lib/issues";
+import { paths } from "../../../lib/paths";
+import { IssueScreen } from "../../../screens/IssueScreen";
+
+export const getStaticPaths = async () => (await getIssues()).map((issue) => ({ params: { date: issue.date }, props: { issue } }));
+
+const { issue } = Astro.props;
+const locale = Astro.currentLocale ?? "es";
+const t = messages(locale);
+---
+<Document path={paths.issue(issue.date)} title={t.issue.title(dateLabel(issue.date, locale))} description={issue.articles[0].summary}><IssueScreen t={t} locale={locale} issue={issue} /></Document>

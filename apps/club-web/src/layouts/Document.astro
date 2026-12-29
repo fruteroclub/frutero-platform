@@ -1,0 +1,27 @@
+---
+import "@frutero/ui/fonts.css";
+import "@frutero/ui/tokens.css";
+import "@frutero/ui/surfaces.css";
+import "@frutero/ui/components.css";
+import { messages } from "../i18n";
+
+type Props = { title?: string; description?: string; /** The address of the page, from `paths`. */ path?: string };
+const locale = Astro.currentLocale ?? "es";
+const t = messages(locale);
+const { title, description = t.description, path } = Astro.props;
+---
+<!doctype html>
+<html lang={locale} class="fc-black">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${t.brand}` : t.brand}</title>
+    <meta name="description" content={description} />
+    {path && <link rel="canonical" href={new URL(path, Astro.site)} />}
+    <link rel="icon" href="/favicon.svg" />
+    {/* Remove when real Issues replace the sample data. */}
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>body { margin: 0; }</style>
