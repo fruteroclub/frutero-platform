@@ -1,7 +1,7 @@
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 
-// Static while the content is sample data. Port 4432 is strict: the docs site uses 4431.
+// Static until the platform API serves Issues. Port 4432 is strict: the docs site uses 4431.
 export default defineConfig({
   site: "https://fruteroclub.com",
   // One address per page: /edicion/2026-12-19, never with a slash at the end.

@@ -3,7 +3,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Sample data until the platform API serves Issues. One folder per Issue, named by its date; one file per Article.
+// The Issues live here until the platform API serves them. One folder per Issue, named by its date; one file per Article.
 const articles = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/articles" }),
   schema: z.object({
@@ -18,4 +18,10 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+/** Pages that are only text. The file name is the address. */
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { articles, pages };
