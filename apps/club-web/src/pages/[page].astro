@@ -1,0 +1,12 @@
+---
+import { getCollection } from "astro:content";
+import { messages } from "../i18n";
+import Document from "../layouts/Document.astro";
+import { TextScreen } from "../screens/TextScreen";
+
+export const getStaticPaths = async () => (await getCollection("pages")).map((page) => ({ params: { page: page.id }, props: { page } }));
+
+const { data: { title, description }, id, rendered } = Astro.props.page;
+const locale = Astro.currentLocale ?? "es";
+---
+<Document path={`/${id}`} title={title} description={description}><TextScreen t={messages(locale)} locale={locale} title={title} html={rendered?.html ?? ""} /></Document>

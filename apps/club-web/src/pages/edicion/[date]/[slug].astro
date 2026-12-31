@@ -1,0 +1,14 @@
+---
+import { messages } from "../../../i18n";
+import Document from "../../../layouts/Document.astro";
+import { getIssues } from "../../../lib/issues";
+import { paths } from "../../../lib/paths";
+import { ArticleScreen } from "../../../screens/ArticleScreen";
+
+export const getStaticPaths = async () =>
+  (await getIssues()).flatMap((issue) => issue.articles.map((article) => ({ params: { date: issue.date, slug: article.slug }, props: { issue, article } })));
+
+const { issue, article } = Astro.props;
+const locale = Astro.currentLocale ?? "es";
+---
+<Document path={paths.article(issue.date, article.slug)} title={article.title} description={article.summary}><ArticleScreen t={messages(locale)} locale={locale} issue={issue} article={article} /></Document>

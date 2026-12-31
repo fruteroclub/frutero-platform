@@ -9,7 +9,7 @@ Documentation (Spanish first, English under `/en/`): https://docs.fruteroclub.co
 | Path | What it is | Status |
 |---|---|---|
 | `apps/docs` | The docs site (Astro Starlight on Cloudflare) | Live |
-| `apps/club-web` | The Frutero Club magazine at fruteroclub.com | Planned |
+| `apps/club-web` | The Frutero Club magazine at fruteroclub.com | In progress |
 | `services/api` | The shared platform API (Hono, Drizzle, Postgres) | Planned |
 | `packages/contracts` | Zod schemas: one source for API validation, client types and the OpenAPI reference | Planned |
 | `packages/ui` | The design system (tokens, atoms, molecules, organisms) | v0.1 |
