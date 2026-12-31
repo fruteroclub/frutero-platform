@@ -3,12 +3,12 @@
 // export dynamically through wrangler, or we can potentially let users directly
 // add them as a sort of "plugin" system.
 
-import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-IKHyvy/middleware-insertion-facade.js";
+import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-eI5jF5/middleware-insertion-facade.js";
 import { __facade_invoke__, __facade_register__, Dispatcher } from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/node_modules/.pnpm/wrangler@4.176.0_@types+node@26.6.12_vitest@5.1.2_@types+node@26.6.12_vite@8.4.4_@types_aa428cbea18a5983c3b70f22de6b6474/node_modules/wrangler/templates/middleware/common.ts";
-import type { WorkerEntrypointConstructor } from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-IKHyvy/middleware-insertion-facade.js";
+import type { WorkerEntrypointConstructor } from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-eI5jF5/middleware-insertion-facade.js";
 
 // Preserve all the exports from the worker
-export * from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-IKHyvy/middleware-insertion-facade.js";
+export * from "/Users/mel/workspaces/frutero/projects/club/club-app/code/.worktrees/club-web/apps/club-web/.wrangler/tmp/bundle-eI5jF5/middleware-insertion-facade.js";
 
 class __Facade_ScheduledController__ implements ScheduledController {
 	readonly #noRetry: ScheduledController["noRetry"];
