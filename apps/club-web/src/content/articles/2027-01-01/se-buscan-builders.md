@@ -10,6 +10,6 @@ Todas las semanas alguien del club lanza algo, consigue a su primer cliente o se
 
 No necesitas una ronda, miles de usuarios ni un producto terminado. Necesitas estar construyendo algo y poder enseñarlo, aunque todavía esté a medias.
 
-Registra tu proyecto en el directorio de builders de Frutero: qué es, para quién y dónde lo podemos ver. Lo revisamos antes de publicarlo. De ahí saldrán las personas que entrevistemos para las próximas ediciones.
+Cuéntanos de tu proyecto: qué es, para quién y dónde lo podemos ver. Lo revisamos antes de publicarlo. De ahí saldrán las personas que entrevistemos para las próximas ediciones.
 
 Mientras llegan las primeras historias, esta edición trae noticias y convocatorias escogidas para quienes están construyendo.
