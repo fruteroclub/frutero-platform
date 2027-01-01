@@ -1,5 +1,7 @@
-# The static magazine at fruteroclub.com. Build first: the deploy uploads ./dist.
+# The magazine at fruteroclub.com: static files, and a small Worker for the registration form (ADR 0007).
+# Build first: the deploy uploads ./dist.
 name = "frutero-club-web"
+main = "worker/index.ts"
 account_id = "19b4ec91c385e4e187064f7e218de751" # Frutero
 compatibility_date = "2026-12-16"
 workers_dev = false
@@ -10,9 +12,14 @@ pattern = "fruteroclub.com"
 custom_domain = true
 
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 directory = "./dist"
 html_handling = "drop-trailing-slash"
 not_found_handling = "404-page"
+
+# Before the first release with the form: create the production database, add it here as REGISTRATIONS
+# with REGISTER_LIMIT, as staging has below, and apply the migrations.
 
 # A copy for review before a release. `deploy:staging` also hides it from search engines.
 [env.staging]
@@ -23,3 +30,14 @@ preview_urls = false
 [[env.staging.routes]]
 pattern = "staging.fruteroclub.com"
 custom_domain = true
+
+[[env.staging.d1_databases]]
+binding = "REGISTRATIONS"
+database_name = "frutero-club-registrations-staging"
+database_id = "4826ad4f-725b-4f75-8848-28bea40cc127"
+
+# Five registrations a minute from one address.
+[[env.staging.ratelimits]]
+name = "REGISTER_LIMIT"
+namespace_id = "4432"
+simple = { limit = 5, period = 60 }
