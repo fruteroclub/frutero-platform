@@ -1,0 +1,10 @@
+---
+import { messages } from "../../i18n";
+import Document from "../../layouts/Document.astro";
+import { paths } from "../../lib/paths";
+import { RegisteredScreen } from "../../screens/RegisterScreen";
+
+const locale = Astro.currentLocale ?? "es";
+const t = messages(locale);
+---
+<Document path={paths.registered} title={t.registered.title}><RegisteredScreen t={t} locale={locale} /></Document>

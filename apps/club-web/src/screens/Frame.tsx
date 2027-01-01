@@ -3,7 +3,6 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Messages } from "../i18n";
 import { dateLabel } from "../lib/issue";
 import { paths } from "../lib/paths";
-import { registerHref } from "../lib/register";
 
 export type ScreenProps = { t: Messages; locale: string };
 
@@ -11,7 +10,7 @@ export type ScreenProps = { t: Messages; locale: string };
 export const stack = (size: 6 | 8 | 12): CSSProperties => ({ display: "grid", gap: `var(--fc-space-${size})` });
 
 export const RegisterInvite = ({ t }: { t: Messages }) => (
-  <Invite title={t.invite.title} text={t.invite.text} action={<Button href={registerHref(t.register)}>{t.invite.action}</Button>} />
+  <Invite title={t.invite.title} text={t.invite.text} action={<Button href={paths.register}>{t.invite.action}</Button>} />
 );
 
 export function Frame({ t, locale, date, open, children }: ScreenProps & { date?: string; open?: "home"; children: ReactNode }) {
