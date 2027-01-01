@@ -7,11 +7,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler d1 migrations apply REGISTRATIONS --local --env staging && wrangler dev --env staging --port 4432",
+    "preview": "astro preview",
     "test": "vitest run",
     "typecheck": "astro sync && astro check",
     "deploy": "astro build && wrangler deploy --env=\"\"",
-    "deploy:staging": "astro build && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers && wrangler d1 migrations apply REGISTRATIONS --remote --env staging && wrangler deploy --env staging"
+    "deploy:staging": "astro build && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers && wrangler deploy --env staging"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

@@ -1,6 +1,6 @@
 ---
 title: "Aviso de privacidad"
-description: "Qué datos recibimos cuando te registras o nos escribes, para qué los usamos y cómo pedir que los borremos."
+description: "Qué datos recibimos cuando nos escribes, para qué los usamos y cómo pedir que los borremos."
 ---
 
 Frutero LLC opera Frutero Club y es responsable de los datos personales que nos envías.
@@ -9,7 +9,7 @@ Frutero LLC opera Frutero Club y es responsable de los datos personales que nos 
 
 Puedes leer la revista sin cuenta y sin darnos tus datos. Este sitio no usa cookies propias ni herramientas de analítica. Cloudflare, que aloja el sitio, procesa datos técnicos de cada visita, como la dirección IP, para mostrarlo y protegerlo.
 
-Si te registras como builder, guardamos lo que escribes en el formulario: tu nombre, tu correo, tu proyecto, su enlace y el país donde estás. También guardamos la fecha del registro. Si nos escribes por correo, recibimos tu dirección y lo que decidas contarnos.
+Si nos escribes para registrarte, recibimos tu correo y lo que decidas contarnos: tu nombre, tu proyecto, sus enlaces y el país donde estás.
 
 ## Para qué los usamos
 
@@ -21,7 +21,7 @@ Te pediremos permiso antes de publicar tu perfil o tu historia. Nunca publicamos
 
 ## Dónde se guardan
 
-Los registros se guardan en una base de datos de Cloudflare. Los correos que nos envías, y los que te respondemos, están en Google Workspace. Google y Cloudflare pueden procesar datos fuera de tu país.
+Tu mensaje llega a nuestro correo, que funciona con Google Workspace. Google y Cloudflare pueden procesar datos fuera de tu país.
 
 ## Tus derechos
 
