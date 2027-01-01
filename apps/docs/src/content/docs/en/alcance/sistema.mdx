@@ -26,8 +26,10 @@ We use the same technology as Budi's API. The team knows it, and code can move b
 | Record | What it holds | Who can change it |
 |---|---|---|
 | **Person** | Privy ID, name, email, consent date | The person |
-| **Project** | Name, one-line description, link, builder, review status | The builder, until review. Then an editor. |
-| **Issue** | Date, type (daily or members), articles in order | An editor |
+| **Builder profile** | Name, user name, photo, short biography, country, links, "I can help with", "I need help with", calendar link, review status | The builder, at all times. An editor can unpublish it. |
+| **Membership** | Person, date, the editor who gave it | An editor |
+| **Project** | Name, one-line description, link, builder, review status | The builder, at all times. An editor can unpublish it. |
+| **Issue** | Date, type (daily or members), articles in order, the author or the Newsroom of each article, the editor who approved it | An editor |
 
 The email address is private. The public API never returns it.
 
@@ -48,7 +50,6 @@ The API must have a test that refuses a request without a valid token.
 
 ## Open questions
 
-- **Daily issues.** We must decide if an editor approves each issue before it is public. We recommend approval for the first issues.
 - **Privy.** The allowed domains of Budi's Privy app must include `fruteroclub.com`.
 
 [^1]: Budi repository (private), `apps/api/src/auth.ts`. Privy documents this method in its [docs](https://docs.privy.io/).

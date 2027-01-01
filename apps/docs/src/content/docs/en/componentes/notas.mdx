@@ -1,0 +1,53 @@
+---
+title: Articles
+description: "The parts of an issue: cover, article card, header, text and close."
+---
+import { ArticleBody, ArticleHeader, SourceLink, StoryCard, StoryCover, Takeaway } from "@frutero/ui";
+import Demo from "../../../../components/Demo.astro";
+
+The color tells the topic, and the name of the topic is always there with it. See the parts together in the [home page](/ejemplos/inicio/) and in an [article](/ejemplos/nota/).
+
+## Cover
+
+<Demo stack on={["black"]}>
+  <StoryCover topic="club" topicLabel="The club" title="The headline of the lead article" summary="A short summary that tells all the news." detail="Frutero Club Newsroom" href="#nota" art="/ejemplos/arte.svg" />
+  <StoryCover topic="members" topicLabel="Members" title="Without art, the headline fills the block" href="#nota" />
+</Demo>
+
+- **The cover uses the color of its topic.** It changes automatically with the lead article.
+- **The art is black ink on a transparent background.** The color of the topic is the second ink.
+
+## Article card
+
+<Demo cards on={["paper", "black"]}>
+  <StoryCard topic="tools" topicLabel="Tools" title="The headline of the article" summary="The summary tells what occurred and why it is important." detail="Frutero Club Newsroom" href="#nota" art="/ejemplos/arte.svg" />
+  <StoryCard topic="calls" topicLabel="Open calls" title="An article without art" summary="It does not need an image to look complete." href="#nota" />
+</Demo>
+
+## Article header
+
+<Demo stack on={["paper"]}>
+  <ArticleHeader topic="tools" topicLabel="Tools" title="An article that the Newsroom signs" summary="The summary tells the news in two lines." by={{ kind: "newsroom", name: "Frutero Club Newsroom", href: "#acerca" }} date={{ label: "Date", dateTime: "2026-12-24" }} />
+</Demo>
+
+<Demo stack on={["paper"]}>
+  <ArticleHeader topic="members" topicLabel="Members" title="An article that a person signs" by={{ kind: "author", name: "Name Surname", href: "#builder" }} date={{ label: "Date", dateTime: "2026-12-24" }} />
+</Demo>
+
+- **A person signs with a name and a photo.** Without a photo, it shows the initials.
+- **The Newsroom does not have a face.** It always links to the page that tells how it works.
+
+## Text, takeaway and source
+
+<Demo stack on={["paper"]}>
+  <ArticleBody topic="tools">
+    <p>The text comes as simple HTML, with <a href="#fuente">links</a> and <strong>emphasis</strong>.</p>
+    <h2>A subheading</h2>
+    <ul><li>A list when there are steps.</li><li>Each item is one full idea.</li></ul>
+    <blockquote>A quote that must have its own space.</blockquote>
+  </ArticleBody>
+  <Takeaway topic="tools" label="For you"><p>What you can do today with this news.</p></Takeaway>
+  <SourceLink label="Source" name="Name of the source" href="#fuente" />
+</Demo>
+
+`ArticleBody` gives only the style. The app must clean the HTML before it sends it.

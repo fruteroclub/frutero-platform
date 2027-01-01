@@ -1,0 +1,55 @@
+---
+title: Colores, fondos y letras
+description: Los valores base del diseño de Frutero Club y para qué sirve cada uno.
+---
+import Tokens from "../../../components/Tokens.astro";
+
+Un **token** es un valor de diseño con nombre: un color, un tamaño, una letra. Todos viven en un solo archivo, `packages/ui/src/tokens.json`. Si cambias un valor ahí, cambia en los componentes y en esta página.
+
+## Cada color tiene un trabajo
+
+En la revista, el color dice de qué tema es la nota. La portada toma el color de su nota principal, así que nadie tiene que elegirlo.
+
+<Tokens show="topics" labels={{ club: "El club", tools: "Herramientas", money: "Dinero y mercado", calls: "Convocatorias", members: "Miembros" }} notes={{ club: "Las notas del club. También los botones principales y la sección activa.", tools: "IA, agentes y herramientas para usar esta semana.", money: "Inversión, pagos y negocio.", calls: "Apoyos, concursos y fechas límite.", members: "Entrevistas y lo que publicaron los miembros." }} />
+
+El rojo no es un tema. Solo avisa: un error, un rechazo o algo que está por cerrar. El nombre del tema siempre acompaña al color, para quien no lo distingue.
+
+## Paleta
+
+Arriba, el color como fondo, con el texto que le toca. Abajo, el tono para subrayados y marcas sobre papel.
+
+<Tokens show="palette" labels={{ orange: "Naranja", magenta: "Magenta", yellow: "Amarillo", green: "Verde", violet: "Violeta", red: "Rojo", mark: "Subrayado" }} />
+
+- Sobre papel, el texto siempre es negro. El color va en bloques, puntos y subrayados.
+- Sobre un color, el texto es negro. Sobre violeta, es blanco.
+- El violeta no sirve para texto ni líneas delgadas sobre negro.
+
+Las pruebas revisan que todo el texto cumpla el contraste WCAG AA.
+
+## Fondos
+
+<Tokens show="grounds" labels={{ black: "Negro", graphite: "Grafito", paper: "Papel" }} />
+
+Hay un solo negro para el menú, el pie y las secciones oscuras. El grafito es solo para tarjetas encima del negro. Los textos largos van sobre papel.
+
+## Letras
+
+<Tokens show="type" labels={{ display: "Bricolage Grotesque para titulares", reading: "Petrona para leer. Las notas y los resúmenes usan esta letra, en una sola columna.", interface: "Geist para la interfaz: formularios, fechas y textos pequeños." }} />
+
+## Cómo se usan
+
+```css
+@import "@frutero/ui/fonts.css";
+@import "@frutero/ui/tokens.css";
+@import "@frutero/ui/surfaces.css";
+```
+
+Pon `data-topic` en un elemento y todo lo que está adentro toma el color del tema:
+
+```html
+<article data-topic="tools">…</article>
+```
+
+```css
+.cover { background: var(--fc-topic-fill); color: var(--fc-topic-on-fill); }
+```

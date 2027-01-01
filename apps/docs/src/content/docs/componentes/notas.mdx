@@ -1,0 +1,53 @@
+---
+title: Notas
+description: "Las piezas de una edición: portada, tarjeta de nota, encabezado, texto y cierre."
+---
+import { ArticleBody, ArticleHeader, SourceLink, StoryCard, StoryCover, Takeaway } from "@frutero/ui";
+import Demo from "../../../components/Demo.astro";
+
+El color dice el tema, y el nombre del tema siempre lo acompaña. Mira las piezas juntas en [Inicio](/ejemplos/inicio/) y en [Nota](/ejemplos/nota/).
+
+## Portada
+
+<Demo stack on={["black"]}>
+  <StoryCover topic="club" topicLabel="El club" title="El titular de la nota principal" summary="Un resumen corto que cuenta la noticia completa." detail="Redacción Frutero Club" href="#nota" art="/ejemplos/arte.svg" />
+  <StoryCover topic="members" topicLabel="Miembros" title="Sin arte, el titular llena el bloque" href="#nota" />
+</Demo>
+
+- **La portada toma el color de su tema.** Cambia sola con la nota principal.
+- **El arte va en tinta negra sobre fondo transparente.** El color del tema es la segunda tinta.
+
+## Tarjeta de nota
+
+<Demo cards on={["paper", "black"]}>
+  <StoryCard topic="tools" topicLabel="Herramientas" title="El titular de la nota" summary="El resumen dice qué pasó y por qué importa." detail="Redacción Frutero Club" href="#nota" art="/ejemplos/arte.svg" />
+  <StoryCard topic="calls" topicLabel="Convocatorias" title="Una nota sin arte" summary="No necesita imagen para verse completa." href="#nota" />
+</Demo>
+
+## Encabezado de nota
+
+<Demo stack on={["paper"]}>
+  <ArticleHeader topic="tools" topicLabel="Herramientas" title="Una nota que firma la Redacción" summary="El resumen cuenta la noticia en dos renglones." by={{ kind: "newsroom", name: "Redacción Frutero Club", href: "#acerca" }} date={{ label: "Fecha", dateTime: "2026-12-24" }} />
+</Demo>
+
+<Demo stack on={["paper"]}>
+  <ArticleHeader topic="members" topicLabel="Miembros" title="Una nota que firma una persona" by={{ kind: "author", name: "Nombre Apellido", href: "#builder" }} date={{ label: "Fecha", dateTime: "2026-12-24" }} />
+</Demo>
+
+- **Una persona firma con su nombre y su foto.** Sin foto van las iniciales.
+- **La Redacción no tiene cara.** Siempre enlaza a la página que explica cómo trabaja.
+
+## Texto, "Para ti" y fuente
+
+<Demo stack on={["paper"]}>
+  <ArticleBody topic="tools">
+    <p>El texto viene como HTML simple, con <a href="#fuente">enlaces</a> y <strong>énfasis</strong>.</p>
+    <h2>Un subtítulo</h2>
+    <ul><li>Una lista cuando hay pasos.</li><li>Cada punto es una idea completa.</li></ul>
+    <blockquote>Una cita que merece espacio propio.</blockquote>
+  </ArticleBody>
+  <Takeaway topic="tools" label="Para ti"><p>Lo que puedes hacer hoy con esta noticia.</p></Takeaway>
+  <SourceLink label="Fuente" name="Nombre de la fuente" href="#fuente" />
+</Demo>
+
+`ArticleBody` solo da estilo. La app limpia el HTML antes de pasarlo.

@@ -1,0 +1,20 @@
+---
+// A sample screen without the docs around it. Only the styles of @frutero/ui, so a gap in the package shows here first.
+import "@frutero/ui/fonts.css";
+import "@frutero/ui/tokens.css";
+import "@frutero/ui/surfaces.css";
+import "@frutero/ui/components.css";
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="es" class="fc-black">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>body { margin: 0; }</style>

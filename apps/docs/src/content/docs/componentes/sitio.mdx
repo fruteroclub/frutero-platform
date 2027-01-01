@@ -1,0 +1,51 @@
+---
+title: Sitio
+description: La navegación, el pie, las pestañas y la cuadrícula del directorio.
+---
+import { Button, Invite, SectionTabs, SiteFooter, SiteHeader } from "@frutero/ui";
+import Demo from "../../../components/Demo.astro";
+
+Las piezas que rodean el contenido. Ninguna necesita JavaScript.
+
+## Navegación
+
+<Demo stack on={["black"]}>
+  <SiteHeader brand={{ name: "Frutero Club", href: "#inicio", logo: "/favicon.svg" }} navLabel="Secciones" links={[{ label: "Inicio", href: "#a", current: true }, { label: "Ediciones", href: "#b" }, { label: "Directorio", href: "#c" }]} date={{ label: "Fecha de la edición", dateTime: "2026-12-24" }} account={{ label: "Entrar", href: "#entrar" }} />
+</Demo>
+
+- **La sección abierta siempre es naranja.**
+- **En el teléfono las secciones bajan a un segundo renglón.** No hay menú escondido.
+- **`skip` agrega un enlace para saltar al contenido.** Aparece al usar el teclado.
+
+## Pie de página
+
+<Demo stack on={["black"]}>
+  <SiteFooter brand={{ name: "Frutero Club", href: "#inicio", logo: "/favicon.svg" }} line="Una línea que dice qué es la revista." navLabel="Pie de página" links={[{ label: "Acerca de", href: "#acerca" }, { label: "Privacidad", href: "#privacidad" }]} />
+</Demo>
+
+## Pestañas
+
+<Demo stack>
+  <SectionTabs label="Directorio" items={[{ label: "Builders", href: "#builders", current: true }, { label: "Proyectos", href: "#proyectos" }]} />
+</Demo>
+
+Cada pestaña es un enlace con su propia dirección, así se puede compartir.
+
+## Invitación y cuadrícula
+
+<Demo stack on={["paper", "black"]}>
+  <Invite title="Regístrate como builder" text="Aparece en el directorio y muestra lo que construyes."><Button slot="action" href="#registro">Regístrate</Button></Invite>
+</Demo>
+
+- **Una invitación por página.**
+- **Con menos de seis tarjetas, `CardGrid` las hace crecer** y la invitación ocupa el espacio libre. Mira el [directorio con tres builders](/ejemplos/directorio/) y [con seis proyectos](/ejemplos/proyectos/).
+- **`Section` pinta el fondo de lado a lado** y centra el contenido.
+
+```tsx
+<Section ground="paper">
+  <CardGrid
+    items={builders.map((b) => <BuilderCard key={b.id} {...b} />)}
+    invite={<Invite title="Regístrate como builder" action={<Button href="/registro">Regístrate</Button>} />}
+  />
+</Section>
+```

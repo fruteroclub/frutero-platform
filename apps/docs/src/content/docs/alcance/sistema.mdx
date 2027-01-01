@@ -26,8 +26,10 @@ Usamos la misma tecnología que la API de Budi. El equipo ya la conoce y el cód
 | Registro | Qué guarda | Quién puede cambiarlo |
 |---|---|---|
 | **Persona** | ID de Privy, nombre, correo, fecha de consentimiento | La persona |
-| **Proyecto** | Nombre, descripción de una línea, enlace, builder, estado de revisión | El builder, hasta la revisión. Después, un editor. |
-| **Edición** | Fecha, tipo (diaria o de miembros), notas en orden | Un editor |
+| **Perfil de builder** | Nombre, usuario, foto, biografía, país, enlaces, "puedo ayudar con", "busco ayuda con", enlace de calendario, estado de revisión | El builder, en cualquier momento. Un editor puede despublicarlo. |
+| **Membresía** | Persona, fecha, editor que la dio | Un editor |
+| **Proyecto** | Nombre, descripción de una línea, enlace, builder, estado de revisión | El builder, en cualquier momento. Un editor puede despublicarlo. |
+| **Edición** | Fecha, tipo (diaria o de miembros), notas en orden, autor o Redacción de cada nota, editor que aprobó | Un editor |
 
 El correo es privado. La API pública nunca lo devuelve.
 
@@ -48,7 +50,6 @@ La API debe tener una prueba que rechace las peticiones sin un token válido.
 
 ## Preguntas abiertas
 
-- **Ediciones diarias.** Falta decidir si un editor aprueba cada edición antes de publicarla. Recomendamos que sí para las primeras.
 - **Privy.** Los dominios permitidos de la aplicación de Privy de Budi deben incluir `fruteroclub.com`.
 
 [^1]: Repositorio de Budi (privado), `apps/api/src/auth.ts`. Privy explica este método en su [documentación](https://docs.privy.io/).

@@ -1,0 +1,243 @@
+/* Components read their ground (surfaces.css) through a few properties:
+   --fc-block-fill and --fc-block-ink exist only on a coloured block, --fc-soft, --fc-alert and --fc-focus on every ground. */
+.fc-button, .fc-link, .fc-field input { -webkit-tap-highlight-color: transparent; }
+.fc-button:focus-visible, .fc-link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.fc-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--fc-space-2);
+  min-height: 2.75rem; padding: var(--fc-space-2) var(--fc-space-6); box-sizing: border-box;
+  border: 2px solid transparent; border-radius: var(--fc-radius-control); background: none; color: inherit;
+  font: 700 1rem/1.2 var(--fc-font-display); text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.fc-button-primary { --fill: var(--fc-block-fill, var(--fc-primary-fill)); --ink: var(--fc-block-ink, var(--fc-primary-on-fill)); background: var(--fill); color: var(--ink); }
+/* The ring sits outside the button, on the ground, so it takes the ground's text colour. */
+.fc-button-primary:focus-visible { outline-color: var(--fc-ink, currentColor); }
+.fc-button-secondary { border-color: currentColor; }
+.fc-button-quiet { padding-inline: var(--fc-space-3); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+@media (hover: hover) {
+  .fc-button-primary:not(:disabled):hover { background: color-mix(in srgb, var(--fill) 84%, var(--ink)); }
+  .fc-button:not(.fc-button-primary, :disabled):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+}
+.fc-button-primary:not(:disabled):active { background: color-mix(in srgb, var(--fill) 76%, var(--ink)); }
+.fc-button:disabled { background: none; border: 2px dashed currentColor; color: var(--fc-soft, inherit); text-decoration: none; cursor: not-allowed; }
+
+/* One thin line in the text's own colour, as most magazines do: a line in a topic's colour is too faint in yellow or green.
+   The topic's colour arrives on hover, as a block. For links inside running text; headlines, cards and menus need no line. */
+.fc-link { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) {
+  .fc-link:hover { background: var(--fc-block-fill, var(--fc-topic-fill, var(--fc-primary-fill))); color: var(--fc-block-ink, var(--fc-topic-on-fill, var(--fc-primary-on-fill))); text-decoration-color: transparent; }
+}
+
+.fc-text { margin: 0; overflow-wrap: break-word; }
+.fc-text-cover, .fc-text-title, .fc-text-section, .fc-text-story { font-family: var(--fc-font-display); text-wrap: balance; }
+.fc-text-cover { font-size: var(--fc-size-cover); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.fc-text-title { font-size: var(--fc-size-title); font-weight: 800; line-height: 1.03; letter-spacing: -0.03em; }
+.fc-text-section { font-size: var(--fc-size-section); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+.fc-text-story { font-size: var(--fc-size-story); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.fc-text-reading { max-width: 38rem; font: 400 var(--fc-size-reading)/1.6 var(--fc-font-reading); text-wrap: pretty; }
+.fc-text-body { font: 400 var(--fc-size-body)/1.55 var(--fc-font-interface); }
+.fc-text-detail { font: 500 var(--fc-size-detail)/1.45 var(--fc-font-interface); color: var(--fc-soft, inherit); }
+
+.fc-field { display: grid; gap: var(--fc-space-2); font-family: var(--fc-font-interface); }
+.fc-field label { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.fc-field p { margin: 0; font-size: var(--fc-size-detail); line-height: 1.45; }
+.fc-field-hint { color: var(--fc-soft, inherit); }
+.fc-field input {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: var(--fc-space-2) var(--fc-space-3);
+  border: 1px solid var(--fc-soft, currentColor); border-radius: var(--fc-radius-control); background: transparent; color: inherit;
+  /* 1rem or more, or iOS zooms the page when the field gets focus. */
+  font: 400 var(--fc-size-body)/1.4 var(--fc-font-interface);
+}
+.fc-field input::placeholder { color: var(--fc-soft, inherit); opacity: 1; }
+.fc-field input[aria-invalid="true"] { border-color: var(--fc-alert, currentColor); }
+/* The border changes colour and doubles, so the change does not depend on colour. The inner shadow adds the second pixel without moving the text.
+   It wins over the red of an invalid field, whose message stays below. The clear outline appears in forced-colours mode. */
+.fc-field input:focus { border-color: var(--fc-focus, currentColor); box-shadow: inset 0 0 0 1px var(--fc-focus, currentColor); outline: 2px solid transparent; }
+.fc-field input:disabled { border-style: dashed; color: var(--fc-soft, inherit); cursor: not-allowed; }
+.fc-field-error { display: flex; align-items: flex-start; gap: var(--fc-space-2); font-weight: 600; }
+.fc-field-error svg { flex: none; width: 1.1em; height: 1.1em; margin-top: 0.17em; fill: var(--fc-alert, currentColor); }
+.fc-field-error path { stroke: var(--fc-ground-black); stroke-width: 2; stroke-linecap: round; }
+
+.fc-badge {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.75em 0.25em 0.6em; border: 2px solid transparent; border-radius: var(--fc-radius-pill);
+  background: var(--fc-block-fill, var(--fill, transparent)); color: var(--fc-block-ink, var(--ink, inherit));
+  font: 600 0.875rem/1.3 var(--fc-font-interface); white-space: nowrap;
+}
+.fc-badge svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.fc-badge-member { --fill: var(--fc-topic-fill); --ink: var(--fc-topic-on-fill); }
+.fc-badge-pending { --fill: var(--fc-yellow-fill); --ink: var(--fc-yellow-on-fill); }
+.fc-badge-approved { --fill: var(--fc-green-fill); --ink: var(--fc-green-on-fill); }
+.fc-badge-rejected { --fill: var(--fc-alert-fill); --ink: var(--fc-alert-on-fill); }
+.fc-badge-unpublished { border-color: currentColor; }
+
+.fc-avatar { flex: none; box-sizing: border-box; border-radius: var(--fc-radius-pill); object-fit: cover; }
+.fc-avatar-small { width: 2.25rem; height: 2.25rem; font-size: 0.8125rem; }
+.fc-avatar-medium { width: 3rem; height: 3rem; font-size: 1.125rem; }
+.fc-avatar-large { width: 4rem; height: 4rem; font-size: 1.375rem; }
+.fc-avatar-profile { width: clamp(5rem, 14vw, 7rem); height: clamp(5rem, 14vw, 7rem); font-size: 2.25rem; }
+/* A logo often has a transparent ground, so it always sits on paper and is never cut. */
+.fc-avatar-square { border-radius: var(--fc-radius-control); }
+img.fc-avatar-square { padding: 0.25rem; background: var(--fc-ground-paper); object-fit: contain; }
+span.fc-avatar { display: inline-grid; place-items: center; border: 2px solid currentColor; font-family: var(--fc-font-display); font-weight: 700; line-height: 1; }
+
+/* A card fills the space it gets, and its name grows with it, so a nearly empty Directory still looks full. */
+.fc-card { container-type: inline-size; position: relative; box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; padding: var(--fc-space-6); border-radius: var(--fc-radius-block); overflow-wrap: anywhere; }
+.fc-card :is(p, ul, h1, h2, h3, h4) { margin: 0; }
+.fc-card-name { font-family: var(--fc-font-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
+.fc-card a { color: inherit; text-decoration: none; }
+/* One link covers the card. Any other link sits above it. */
+.fc-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fc-card-link:focus-visible { outline: none; }
+.fc-card-link:focus-visible::after { border-radius: var(--fc-radius-block); outline: 3px solid currentColor; outline-offset: -7px; }
+.fc-card a:not(.fc-card-link) { position: relative; z-index: 1; }
+.fc-card a:not(.fc-card-link):focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { .fc-card a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; } }
+
+.fc-card-project { overflow: clip; min-height: 16rem; gap: var(--fc-space-3); }
+/* The image goes to the edges of the block, and the card cuts its corners. */
+.fc-card-image { display: block; width: calc(100% + 2 * var(--fc-space-6)); max-width: none; height: auto; aspect-ratio: 1200 / 630; margin: calc(-1 * var(--fc-space-6)) calc(-1 * var(--fc-space-6)) var(--fc-space-2); object-fit: cover; }
+.fc-card-project .fc-card-name { font-size: clamp(1.625rem, 9.5cqi, 3rem); }
+.fc-card-project .fc-card-text { font: 500 var(--fc-size-body)/1.4 var(--fc-font-interface); }
+.fc-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fc-space-2) var(--fc-space-3); margin-top: auto; padding-top: var(--fc-space-4); }
+.fc-card-who { flex: 1 1 6rem; font: 600 var(--fc-size-detail)/1.3 var(--fc-font-interface); }
+.fc-card-who > * { display: block; width: fit-content; }
+.fc-card-who small { font-size: 0.875rem; font-weight: 400; }
+
+.fc-card-builder { gap: var(--fc-space-4); align-items: flex-start; background: var(--fc-card); border: 1px solid var(--fc-card-line, currentColor); }
+.fc-card-head { display: flex; align-items: center; gap: var(--fc-space-4); }
+.fc-card-head > div { min-width: 0; }
+.fc-card-builder .fc-card-name { font-size: clamp(1.375rem, 7cqi, 2rem); }
+.fc-card-meta { display: flex; flex-wrap: wrap; gap: 0 var(--fc-space-3); padding-top: var(--fc-space-1); font: 400 var(--fc-size-detail)/1.4 var(--fc-font-interface); color: var(--fc-soft, inherit); }
+.fc-card-builder .fc-card-text { font: 400 var(--fc-size-body)/1.5 var(--fc-font-interface); }
+.fc-card-help { display: grid; justify-items: start; gap: var(--fc-space-2); font: 400 var(--fc-size-detail)/1.45 var(--fc-font-interface); }
+.fc-card-help p { padding: 0.1em 0.5em; border-radius: var(--fc-radius-label); background: var(--fill); color: var(--ink); font-weight: 700; }
+.fc-card-help ul { padding: 0; list-style: none; }
+.fc-card-help li { display: inline; }
+.fc-card-help li:not(:last-child)::after { content: " · "; }
+.fc-card-offer { --fill: var(--fc-offer-fill); --ink: var(--fc-offer-on-fill); }
+.fc-card-need { --fill: var(--fc-need-fill); --ink: var(--fc-need-on-fill); }
+
+.fc-topic { width: fit-content; padding: 0.15em 0.55em; border-radius: var(--fc-radius-label); background: var(--fc-block-fill, var(--fc-topic-fill)); color: var(--fc-block-ink, var(--fc-topic-on-fill)); font: 700 var(--fc-size-detail)/1.35 var(--fc-font-interface); }
+
+/* The cover measures itself, not the window: the inner grid turns into two columns when the block has room. */
+.fc-cover-inner { display: grid; gap: var(--fc-space-8); flex: 1; }
+.fc-cover-words { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--fc-space-4); min-height: 18rem; }
+.fc-cover-words .fc-topic { margin-bottom: auto; }
+.fc-cover-title { max-width: 18ch; font: 800 clamp(2.25rem, 8.5cqi, 6rem)/0.98 var(--fc-font-display); letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; }
+.fc-cover-summary { max-width: 36rem; font: 500 var(--fc-size-reading)/1.45 var(--fc-font-interface); }
+.fc-cover-art { display: block; width: 100%; height: 100%; max-height: 32rem; min-height: 14rem; object-fit: contain; }
+@container (min-width: 48rem) {
+  .fc-cover-inner { padding: var(--fc-space-4); }
+  .fc-cover-words { min-height: 26rem; }
+  .fc-cover-with-art { grid-template-columns: 1.25fr 1fr; align-items: stretch; }
+  .fc-cover-with-art .fc-cover-title { font-size: clamp(2.5rem, 5.6cqi, 4.75rem); }
+}
+
+.fc-story { gap: var(--fc-space-3); padding: 0; border-radius: 0; overflow-wrap: break-word; }
+.fc-story-art { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 10; padding: 0; background: var(--fc-topic-fill, var(--fc-primary-fill)); border-radius: var(--fc-radius-block); object-fit: cover; }
+.fc-story-summary { font: 400 var(--fc-size-reading)/1.5 var(--fc-font-reading); text-wrap: pretty; }
+.fc-story .fc-card-link:focus-visible::after { border-radius: var(--fc-radius-control); outline-offset: 5px; }
+
+.fc-byline { display: flex; align-items: center; gap: var(--fc-space-3); }
+.fc-byline p { display: flex; flex-wrap: wrap; gap: 0 var(--fc-space-3); margin: 0; font: 600 var(--fc-size-detail)/1.45 var(--fc-font-interface); }
+.fc-byline time { font-weight: 400; color: var(--fc-soft, inherit); }
+.fc-article-header { display: grid; gap: var(--fc-space-4); }
+.fc-article-summary { margin: 0; font: 400 1.375rem/1.45 var(--fc-font-reading); text-wrap: pretty; }
+.fc-article-header .fc-story-art { margin-top: var(--fc-space-4); }
+
+/* Plain HTML of an Article. */
+.fc-prose { font: 400 var(--fc-size-reading)/1.6 var(--fc-font-reading); overflow-wrap: break-word; }
+.fc-prose > * { margin: 0; }
+.fc-prose > * + * { margin-top: 1.15em; }
+.fc-prose :is(h2, h3) { font-family: var(--fc-font-display); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.fc-prose h2 { margin-top: 1.5em; font-size: var(--fc-size-section); }
+.fc-prose h3 { margin-top: 1.5em; font-size: var(--fc-size-story); }
+.fc-prose :is(ul, ol) { padding-inline-start: 1.4em; }
+.fc-prose li + li { margin-top: 0.4em; }
+.fc-prose li::marker { font-weight: 700; }
+.fc-prose a:not([class]) { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.fc-prose a:not([class]):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) { .fc-prose a:not([class]):hover { background: var(--fc-topic-fill, var(--fc-primary-fill)); color: var(--fc-topic-on-fill, var(--fc-primary-on-fill)); text-decoration-color: transparent; } }
+.fc-prose > blockquote { padding: 0; border: 0; font: 700 clamp(1.5rem, 4vw, 2rem)/1.2 var(--fc-font-display); letter-spacing: -0.02em; }
+.fc-prose blockquote > * { margin: 0; }
+.fc-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--fc-radius-block); }
+.fc-prose figcaption { margin-top: var(--fc-space-2); font: 400 var(--fc-size-detail)/1.45 var(--fc-font-interface); color: var(--fc-soft, inherit); }
+.fc-prose code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.88em; }
+.fc-prose pre { padding: var(--fc-space-4); overflow-x: auto; background: var(--fc-ground-black); color: var(--fc-text-on-black); border-radius: var(--fc-radius-control); line-height: 1.5; }
+
+.fc-takeaway { display: grid; gap: var(--fc-space-2); padding: var(--fc-space-6); border-radius: var(--fc-radius-block); font: 500 var(--fc-size-body)/1.5 var(--fc-font-interface); }
+.fc-takeaway :is(p, ul, ol) { margin: 0; }
+.fc-takeaway .fc-takeaway-label { font: 800 var(--fc-size-story)/1.2 var(--fc-font-display); letter-spacing: -0.02em; }
+
+.fc-profile { container-type: inline-size; display: grid; gap: var(--fc-space-6); }
+.fc-profile :is(p, ul, h1, h2) { margin: 0; }
+.fc-profile ul { padding: 0; list-style: none; }
+.fc-profile-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fc-space-4) var(--fc-space-6); }
+.fc-profile-who { flex: 1 1 14rem; display: grid; justify-items: start; gap: var(--fc-space-2); min-width: 0; }
+.fc-profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fc-space-4) var(--fc-space-6); font: 500 var(--fc-size-body)/1.4 var(--fc-font-interface); }
+.fc-profile-links ul { display: flex; flex-wrap: wrap; gap: var(--fc-space-2) var(--fc-space-6); }
+.fc-profile-links li { padding-block: var(--fc-space-1); }
+.fc-profile-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--fc-space-4); margin-top: var(--fc-space-2); }
+.fc-help { padding: var(--fc-space-6); border-radius: var(--fc-radius-block); }
+.fc-help-offer { --fc-topic-fill: var(--fc-offer-fill); --fc-topic-on-fill: var(--fc-offer-on-fill); }
+.fc-help-need { --fc-topic-fill: var(--fc-need-fill); --fc-topic-on-fill: var(--fc-need-on-fill); }
+.fc-help h2 { padding-bottom: var(--fc-space-4); font: 700 var(--fc-size-body)/1.3 var(--fc-font-interface); }
+.fc-help li { padding-block: var(--fc-space-2); border-top: 1px solid currentColor; font: 700 var(--fc-size-story)/1.25 var(--fc-font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+
+.fc-notice { display: grid; justify-items: start; gap: var(--fc-space-4); padding: var(--fc-space-6); border: 1px solid var(--fc-card-line, currentColor); border-radius: var(--fc-radius-block); background: var(--fc-card); font: 400 var(--fc-size-body)/1.5 var(--fc-font-interface); }
+.fc-notice :is(p, blockquote) { margin: 0; }
+.fc-notice-title { font-weight: 600; }
+.fc-notice-reason p { font-size: var(--fc-size-detail); color: var(--fc-soft, inherit); }
+.fc-notice-reason blockquote { max-width: 38rem; padding: 0; border: 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+.fc-width { box-sizing: border-box; width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.fc-width-reading { max-width: 42rem; }
+.fc-section { padding-block: clamp(2rem, 6vw, 4rem); }
+
+.fc-site-header a, .fc-site-footer a, .fc-tabs a { color: inherit; text-decoration: none; }
+.fc-site-header :is(ul, li), .fc-site-footer :is(ul, li, p), .fc-tabs :is(ul, li) { margin: 0; padding: 0; list-style: none; }
+.fc-site-header a:focus-visible, .fc-site-footer a:focus-visible, .fc-tabs a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.fc-brand { display: inline-flex; align-items: center; gap: var(--fc-space-2); min-height: 2.75rem; font: 800 1.25rem/1 var(--fc-font-display); letter-spacing: -0.03em; white-space: nowrap; }
+/* It measures itself, not the window. */
+.fc-site-header { container-type: inline-size; position: relative; }
+.fc-site-header .fc-width { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--fc-space-6); padding-block: var(--fc-space-2); font: 500 var(--fc-size-detail)/1.3 var(--fc-font-interface); }
+.fc-site-header nav { order: 1; flex: 1 0 100%; }
+.fc-site-header nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--fc-space-1); }
+.fc-site-header :is(nav a, .fc-account) { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: var(--fc-space-3); border-radius: var(--fc-radius-control); }
+.fc-site-header nav a { min-height: 2.75rem; }
+.fc-site-header time { margin-inline-start: auto; color: var(--fc-soft); }
+.fc-site-header .fc-account { border: 1px solid currentColor; }
+.fc-site-header .fc-brand + nav + .fc-account { margin-inline-start: auto; }
+.fc-site-header nav a[aria-current] { background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); }
+@container (max-width: 27rem) { .fc-site-header time { display: none; } .fc-site-header .fc-account { margin-inline-start: auto; } }
+@container (min-width: 48rem) { .fc-site-header nav { order: 0; flex: 1; } .fc-site-header nav a { min-height: 2.25rem; } }
+.fc-skip { position: absolute; z-index: 2; inset: var(--fc-space-2) auto auto var(--fc-space-2); padding: var(--fc-space-3) var(--fc-space-4); border-radius: var(--fc-radius-control); background: var(--fc-primary-fill); font: 700 1rem/1.2 var(--fc-font-display); }
+.fc-site-header .fc-skip { color: var(--fc-primary-on-fill); }
+.fc-skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
+.fc-site-footer { padding-block: var(--fc-space-12); font: 400 var(--fc-size-body)/1.5 var(--fc-font-interface); }
+.fc-site-footer .fc-width { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fc-space-8); }
+.fc-site-footer .fc-brand { font-size: var(--fc-size-section); }
+.fc-site-footer p { max-width: 28rem; padding-top: var(--fc-space-2); color: var(--fc-soft); }
+.fc-site-footer nav a { display: inline-block; padding-block: 0.4rem; }
+.fc-site-footer small { flex-basis: 100%; font-size: var(--fc-size-detail); color: var(--fc-soft); }
+
+.fc-tabs ul { display: flex; flex-wrap: wrap; gap: var(--fc-space-2); }
+.fc-tabs a { display: inline-flex; align-items: baseline; gap: 0.4em; padding: 0.55em 1em; border: 2px solid currentColor; border-radius: var(--fc-radius-control); font: 700 1.125rem/1.2 var(--fc-font-display); }
+.fc-tabs small { font: 500 0.875rem/1 var(--fc-font-interface); }
+.fc-tabs a[aria-current] { border-color: var(--fc-primary-fill); background: var(--fc-primary-fill); color: var(--fc-primary-on-fill); }
+@media (hover: hover) { :is(.fc-site-header nav, .fc-tabs) a:not([aria-current]):hover, .fc-account:hover { background: color-mix(in srgb, currentColor 14%, transparent); } .fc-site-footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+
+.fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--fc-space-6); margin: 0; padding: 0; list-style: none; }
+.fc-grid > li { display: grid; min-width: 0; margin: 0; }
+/* Stories have no box, so the space between rows separates them. */
+.fc-grid:has(> li > .fc-story) { row-gap: var(--fc-space-12); }
+/* With few cards, each row fills its width. */
+.fc-grid-few { display: flex; flex-wrap: wrap; }
+.fc-grid-few > li { flex: 1 1 19rem; }
+
+.fc-invite { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--fc-space-4); padding: clamp(1.5rem, 5vw, 3rem); border: 2px dashed currentColor; border-radius: var(--fc-radius-block); }
+.fc-invite .fc-text-body { max-width: 34rem; }
+
+@media (prefers-reduced-motion: reduce) { .fc-button { transition: none; } }

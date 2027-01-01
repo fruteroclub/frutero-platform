@@ -1,0 +1,21 @@
+/* Page grounds with a fine paper grain, and fc-fill for a block in its topic's colour. Black is the only dark ground: graphite is for cards on top of it. */
+:root {
+  --fc-grain-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -.25 .13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fc-grain-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Each ground also tells the components inside it which colours to use; "initial" clears the value of an outer ground. */
+.fc-black {
+  background: var(--fc-grain-black) var(--fc-ground-black); color: var(--fc-text-on-black);
+  --fc-ink: var(--fc-text-on-black); --fc-soft: var(--fc-text-on-black-soft); --fc-alert: var(--fc-alert-fill);
+  --fc-focus: var(--fc-primary-fill); --fc-card: var(--fc-ground-graphite); --fc-card-line: transparent; --fc-block-fill: initial; --fc-block-ink: initial;
+}
+.fc-paper {
+  background: var(--fc-grain-paper) var(--fc-ground-paper); color: var(--fc-text-on-paper);
+  --fc-ink: var(--fc-text-on-paper); --fc-soft: var(--fc-text-on-paper-soft); --fc-alert: var(--fc-alert-mark);
+  --fc-focus: var(--fc-primary-mark); --fc-card: transparent; --fc-card-line: color-mix(in srgb, var(--fc-text-on-paper) 24%, transparent); --fc-block-fill: initial; --fc-block-ink: initial;
+}
+.fc-fill {
+  background: var(--fc-topic-fill, var(--fc-primary-fill)); color: var(--fc-topic-on-fill, var(--fc-primary-on-fill));
+  --fc-ink: var(--fc-topic-on-fill, var(--fc-primary-on-fill)); --fc-soft: var(--fc-ink); --fc-alert: var(--fc-ink);
+  --fc-focus: var(--fc-ink); --fc-card: transparent; --fc-card-line: currentColor; --fc-block-fill: var(--fc-ground-black); --fc-block-ink: var(--fc-text-on-black);
+}

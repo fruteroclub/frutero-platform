@@ -1,0 +1,51 @@
+---
+title: Site
+description: The navigation, the footer, the tabs and the directory grid.
+---
+import { Button, Invite, SectionTabs, SiteFooter, SiteHeader } from "@frutero/ui";
+import Demo from "../../../../components/Demo.astro";
+
+The parts around the content. They do not need JavaScript.
+
+## Navigation
+
+<Demo stack on={["black"]}>
+  <SiteHeader brand={{ name: "Frutero Club", href: "#inicio", logo: "/favicon.svg" }} navLabel="Sections" links={[{ label: "Home", href: "#a", current: true }, { label: "Issues", href: "#b" }, { label: "Directory", href: "#c" }]} date={{ label: "Date of the issue", dateTime: "2026-12-24" }} account={{ label: "Sign in", href: "#entrar" }} />
+</Demo>
+
+- **The open section is always orange.**
+- **On a phone, the sections go to a second row.** There is no hidden menu.
+- **`skip` adds a link that goes directly to the content.** It shows when you use the keyboard.
+
+## Footer
+
+<Demo stack on={["black"]}>
+  <SiteFooter brand={{ name: "Frutero Club", href: "#inicio", logo: "/favicon.svg" }} line="One line that tells what the magazine is." navLabel="Footer" links={[{ label: "About", href: "#acerca" }, { label: "Privacy", href: "#privacidad" }]} />
+</Demo>
+
+## Tabs
+
+<Demo stack>
+  <SectionTabs label="Directory" items={[{ label: "Builders", href: "#builders", current: true }, { label: "Projects", href: "#proyectos" }]} />
+</Demo>
+
+Each tab is a link with its own address, thus you can share it.
+
+## Invitation and grid
+
+<Demo stack on={["paper", "black"]}>
+  <Invite title="Register as a builder" text="Be in the directory and show what you build."><Button slot="action" href="#registro">Register</Button></Invite>
+</Demo>
+
+- **One invitation for each page.**
+- **With fewer than six cards, `CardGrid` makes them larger** and the invitation uses the free space. See the [directory with three builders](/ejemplos/directorio/) and [with six projects](/ejemplos/proyectos/).
+- **`Section` paints the background from side to side** and puts the content in the center.
+
+```tsx
+<Section ground="paper">
+  <CardGrid
+    items={builders.map((b) => <BuilderCard key={b.id} {...b} />)}
+    invite={<Invite title="Register as a builder" action={<Button href="/registro">Register</Button>} />}
+  />
+</Section>
+```

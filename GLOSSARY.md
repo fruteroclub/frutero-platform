@@ -19,7 +19,7 @@ A human being with an account on the Platform. One Person has one account across
 _Avoid_: User, account, profile
 
 **Member**:
-A Person an Editor admitted to Frutero Club. Membership is granted on its own, not earned by publishing a Project.
+A Builder an Editor admitted to Frutero Club. Only a Builder can become a Member, but membership is granted on its own, not earned by publishing a Project.
 _Avoid_: Subscriber, user
 
 **Reader**:
@@ -45,24 +45,32 @@ One piece inside an Issue (Spanish: nota). An Issue has many Articles in a set o
 _Avoid_: Story, post, piece
 
 **Author**:
-The Person who wrote an Article.
+The Person who wrote an Article. An Article drafted by an agent has no Author: the Newsroom signs it.
 _Avoid_: Writer, contributor
 
+**Newsroom**:
+The byline for Articles an agent drafted and an Editor approved (Spanish: Redacción Frutero Club). The approving Editor is recorded.
+_Avoid_: Bot, AI author, staff
+
 **Members Issue**:
-The weekly Issue about Members and for Members (Spanish: Edición de Miembros).
+The weekly Issue about Members (Spanish: Edición de Miembros). Anyone can read it.
 _Avoid_: Members edition, weekly issue, premium issue
 
 **Project**:
-Something a Builder built, submitted for review. It is public only after an Editor approves it; a rejected Project carries the reason and can be resubmitted. After approval, only an Editor changes it.
+Something a Builder built, submitted for review. It is public only after an Editor approves it; a rejected Project carries the reason and can be resubmitted. Review is an entry gate, not content moderation: after approval the Builder changes the Project at any time without a new review, and an Editor can unpublish it.
 _Avoid_: Submission, entry, listing
 
 **Builder**:
-The Person who built a Project. Any Person can be a Builder; being one does not make them a Member. A Project has one Builder.
+A Person whose Builder Profile an Editor approved. A Person registers as a Builder by submitting a Builder Profile, which is the first step to submit a Project. Being a Builder does not make a Person a Member. A Project has one Builder.
 _Avoid_: Maker, owner, creator, author
 
+**Builder Profile**:
+The public page of a Builder, approved by an Editor on its own. It does not need a Project to be public. A rejected Builder Profile carries the reason and can be resubmitted. After approval the Builder changes it at any time without a new review, and an Editor can unpublish it.
+_Avoid_: Profile (alone), account, portfolio
+
 **Builder Directory**:
-The public list of approved Projects. Projects by Members carry a Member badge.
-_Avoid_: Showcase, gallery, portfolio
+The public list of approved Builder Profiles and approved Projects. Members carry a Member badge.
+_Avoid_: Showcase, gallery
 
 **Reputation**:
 A record of the skills a Person has shown through real work.

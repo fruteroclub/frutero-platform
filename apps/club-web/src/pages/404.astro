@@ -1,0 +1,9 @@
+---
+import { messages } from "../i18n";
+import Document from "../layouts/Document.astro";
+import { NotFoundScreen } from "../screens/NotFoundScreen";
+
+const locale = Astro.currentLocale ?? "es";
+const t = messages(locale);
+---
+<Document title={t.notFound.title}><NotFoundScreen t={t} locale={locale} /></Document>

@@ -1,0 +1,71 @@
+---
+title: The magazine
+description: What the magazine publishes, who writes it, who is in it, and its screens.
+---
+import { Steps } from "@astrojs/starlight/components";
+
+The magazine is at `fruteroclub.com`. It publishes issues and shows the Builder Directory. All of it is public. With an account, a person can register as a builder and send projects. A member can also write articles.
+
+## The issues
+
+| Issue | When | What it contains | Who writes it |
+|---|---|---|---|
+| **Daily issue** | Monday to Friday | Practical news for builders in Latin America: AI, agents and crypto tools that they can use this week, and what members publish | An agent prepares a draft. An editor approves it before it is public. |
+| **Members Issue** | Each week | Interviews with members, and what they published that week | Editors write the interviews. An agent prepares "what members published" and an editor approves it. Members can propose articles. |
+
+The two issues are public. If an editor does not approve a daily issue, there is no issue that day. Quality is more important than the schedule.
+
+An article that an agent prepared has no author. The **Newsroom** (Redacción Frutero Club) signs it, and the record keeps the name of the editor who approved it. Each Newsroom signature links to the **About** page, which tells how we find the news. An article that a person wrote shows the name of that person.
+
+## Persons, builders and members
+
+<Steps>
+
+1. **Person.** Any person can make an account.
+2. **Builder.** A person registers as a builder with a builder profile. An editor approves it. A builder does not need a project to be in the directory.
+3. **Member.** An editor gives membership to a builder. Only a builder can become a member.
+
+</Steps>
+
+Review is an entry gate. It is not content moderation:
+
+- An editor reviews the profile and the first project together. A project is never public before the profile of its builder.
+- If an editor rejects a profile or a project, the builder sees the reason, corrects it and sends it again.
+- After approval, the builder changes the profile and the projects at all times, without a new review.
+- An editor can unpublish a profile or a project, and must give a reason. The builder corrects it and asks for a new review. When an editor unpublishes a profile, the projects of that builder are also not public.
+
+### The builder profile
+
+- Name, a unique user name (`/builders/<user>`), photo, a short biography and country.
+- The links that the builder selects.
+- Two lists: "I can help with" and "I need help with".
+- As an option, a calendar link for mentorship or connections.
+
+It never shows an email address.
+
+The two lists help a member find people who can help.
+
+### What membership gives
+
+- The member badge on the profile and on the projects.
+- A member can be in the Members Issue.
+- A member can propose and sign articles.
+
+## Screens
+
+| For | Screen | Address |
+|---|---|---|
+| All | Home, with the latest issue | `/` |
+| All | Issue | `/edicion/<date>` |
+| All | Article | `/edicion/<date>/<article>` |
+| All | Archive | `/ediciones` |
+| All | Directory, with builders and projects | `/directorio` |
+| All | Builder profile | `/builders/<user>` |
+| All | Project | `/proyectos/<project>` |
+| All | About, Privacy, Sign in | `/acerca`, `/privacidad`, `/entrar` |
+| Persons with an account | Panel: my profile, my projects and my membership | `/panel` |
+| Editors | Review, Issues and Members | `/editor/...` |
+
+## Language
+
+The magazine and its addresses are in Spanish. From the start, the magazine can show more languages: we can add articles in English later, and the Spanish addresses do not change.

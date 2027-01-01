@@ -1,0 +1,67 @@
+---
+// Draws the design tokens from @frutero/ui/tokens.json, so the page never repeats a value.
+import tokens from "@frutero/ui/tokens.json";
+
+interface Props {
+  show: "topics" | "palette" | "grounds" | "type";
+  /** Visible text by token name, in the language of the page. */
+  labels: Record<string, string>;
+  notes?: Record<string, string>;
+}
+const { show, labels, notes = {} } = Astro.props;
+---
+
+<div class="tokens not-content">
+  {show === "topics" && (
+    <div class="fc-black panel grid">
+      {Object.keys(tokens.topic).map((name) => (
+        <div class="topic" data-topic={name}><strong>{labels[name]}</strong><span>{notes[name]}</span></div>
+      ))}
+    </div>
+  )}
+  {show === "palette" && (
+    <div class="grid">
+      {Object.entries(tokens.color).map(([name, c]) => (
+        <div class="swatch">
+          <div style={`background:${c.fill};color:${c["on-fill"]}`}><strong>{labels[name]}</strong><code>{c.fill}</code></div>
+          <div class="fc-paper"><span style={`border-bottom:5px solid ${c.mark}`}>{labels.mark}</span><code>{c.mark}</code></div>
+        </div>
+      ))}
+    </div>
+  )}
+  {show === "grounds" && (
+    <div class="grid">
+      <div class="ground fc-black"><strong>{labels.black}</strong><code>{tokens.ground.black}</code></div>
+      <div class="ground fc-black"><div class="card"><strong>{labels.graphite}</strong><code>{tokens.ground.graphite}</code></div></div>
+      <div class="ground fc-paper"><strong>{labels.paper}</strong><code>{tokens.ground.paper}</code></div>
+    </div>
+  )}
+  {show === "type" && (
+    <div class="fc-paper panel type">
+      <p class="display">{labels.display}</p>
+      <p class="reading">{labels.reading}</p>
+      <p class="interface">{labels.interface}</p>
+    </div>
+  )}
+</div>
+
+<style>
+  .tokens { margin-block: 1.5rem; color: var(--fc-text-on-paper); }
+  .tokens p { margin: 0; }
+  .panel { padding: var(--fc-space-6); border-radius: var(--fc-radius-block); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--fc-space-4); }
+  strong { display: block; font: 700 1.25rem/1.15 var(--fc-font-display); }
+  code { font-size: var(--fc-size-detail); background: none; padding: 0; color: inherit; }
+  .topic { display: grid; align-content: start; gap: var(--fc-space-2); min-height: 9rem; padding: var(--fc-space-4); border-radius: var(--fc-radius-block); background: var(--fc-topic-fill); color: var(--fc-topic-on-fill); }
+  .topic span { font: 400 1rem/1.4 var(--fc-font-reading); }
+  .swatch { overflow: hidden; border-radius: var(--fc-radius-block); border: 1px solid var(--sl-color-gray-5); }
+  .swatch > div { padding: var(--fc-space-4); }
+  .swatch > div:first-child { min-height: 7rem; }
+  .swatch > div:last-child { display: grid; justify-items: start; gap: var(--fc-space-2); }
+  .ground { min-height: 8rem; padding: var(--fc-space-4); border-radius: var(--fc-radius-block); border: 1px solid var(--sl-color-gray-5); }
+  .card { height: 100%; padding: var(--fc-space-4); border-radius: var(--fc-radius-control); background: var(--fc-ground-graphite); }
+  .type { display: grid; gap: var(--fc-space-4); }
+  .display { font: 800 var(--fc-size-title)/1 var(--fc-font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .reading { font: 400 var(--fc-size-reading)/1.6 var(--fc-font-reading); }
+  .interface { font: 500 var(--fc-size-detail)/1.5 var(--fc-font-interface); }
+</style>
